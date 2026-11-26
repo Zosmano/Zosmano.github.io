@@ -5,21 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Canadian Household Energy Dashboard — Osman Zakaria</title>
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://app.powerbi.com/view?r=eyJrIjoiMWFlMjQxZTUtNTVlYi00MjMzLWIzODAtMzk3MjE3ZDQyZjE3IiwidCI6ImM3ZTc5YjlkLWVjZTktNDEzMy04NzQzLWI2Y2FkMjZjNTc0ZiIsImMiOjEwfQ%3D%3D">
+<meta http-equiv="refresh" content="6; url=https://app.powerbi.com/view?r=eyJrIjoiMWFlMjQxZTUtNTVlYi00MjMzLWIzODAtMzk3MjE3ZDQyZjE3IiwidCI6ImM3ZTc5YjlkLWVjZTktNDEzMy04NzQzLWI2Y2FkMjZjNTc0ZiIsImMiOjEwfQ%3D%3D">
 <link rel="canonical" href="https://app.powerbi.com/view?r=eyJrIjoiMWFlMjQxZTUtNTVlYi00MjMzLWIzODAtMzk3MjE3ZDQyZjE3IiwidCI6ImM3ZTc5YjlkLWVjZTktNDEzMy04NzQzLWI2Y2FkMjZjNTc0ZiIsImMiOjEwfQ%3D%3D">
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-         max-width: 36rem; margin: 20vh auto; padding: 0 1.5rem; line-height: 1.6;
-         color: #13233A; }
-  a { color: #0563C1; }
-  .note { color: #5a6472; font-size: .9rem; margin-top: 2rem; }
+  :root { --navy:#13233A; --amber:#E4A23A; --muted:#5a6472; }
+  * { box-sizing:border-box; }
+  body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+          max-width:34rem; margin:0 auto; padding:18vh 1.5rem 2rem;
+          line-height:1.6; color:var(--navy); }
+  h1 { font-size:1.4rem; margin:0 0 .75rem; }
+  .wait { background:#FFF8EC; border-left:3px solid var(--amber);
+           padding:.85rem 1rem; margin:1.25rem 0; }
+  .bar { height:3px; background:#e8eaee; border-radius:2px; overflow:hidden; margin:1.5rem 0; }
+  .bar span { display:block; height:100%; width:0; background:var(--amber);
+               animation:fill 2.5s linear forwards; }
+  @keyframes fill { to { width:100%; } }
+  a { color:#0563C1; }
+  .note { color:var(--muted); font-size:.9rem; margin-top:2rem; }
 </style>
 </head>
 <body>
   <h1>Canadian Household Energy Dashboard</h1>
   <p>Opening the live Power BI report&hellip;</p>
-  <p>If it does not open automatically, <a id="go" href="https://app.powerbi.com/view?r=eyJrIjoiMWFlMjQxZTUtNTVlYi00MjMzLWIzODAtMzk3MjE3ZDQyZjE3IiwidCI6ImM3ZTc5YjlkLWVjZTktNDEzMy04NzQzLWI2Y2FkMjZjNTc0ZiIsImMiOjEwfQ%3D%3D">click here</a>.</p>
-  <p class="note">Built by Osman Zakaria &middot; <a href="https://zosmano.github.io/">back to portfolio</a></p>
-  <script>window.location.replace(document.getElementById('go').href);</script>
+  <div class="bar"><span></span></div>
+  <p class="wait"><strong>This report takes about 15 seconds to load.</strong>
+     The page stays blank while Power BI starts up — please keep the tab open.</p>
+  <p>If it does not open automatically, <a id="go" href="https://app.powerbi.com/view?r=eyJrIjoiMWFlMjQxZTUtNTVlYi00MjMzLWIzODAtMzk3MjE3ZDQyZjE3IiwidCI6ImM3ZTc5YjlkLWVjZTktNDEzMy04NzQzLWI2Y2FkMjZjNTc0ZiIsImMiOjEwfQ%3D%3D">open the report</a>.</p>
+  <p class="note">Built by Osman Zakaria &middot;
+     <a href="https://zosmano.github.io/">back to portfolio</a></p>
+  <script>
+    setTimeout(function () {
+      window.location.replace(document.getElementById('go').href);
+    }, 2500);
+  </script>
 </body>
 </html>
