@@ -1,0 +1,1431 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Tax Reform in Africa: Ghana Case</title>
+<meta name="description" content="Whether Ghana's informal workers, who already pay by mobile money, would accept AI-assisted taxation: 53 coded questionnaires, 21 professionals and MTN Ghana.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root { --color-bg:#FAF9F6; --color-fg:#1F1E1D; --color-fg-muted:#5E5C57; --color-panel:#FFFFFF; --color-border-line:#E4E0D8;
+  --color-bad:#B83227; --cds-border:#E4E0D8; --cds-chart-axis:#8A867E; --cds-chart-grid:#ECE8E0; --cds-chart-muted:#B8B3A9;
+  --cds-chart-reference:#5E569B; --cds-chart-status-critical:#B83227; --cds-surface-popover:#FFFFFF; --cds-text-secondary:#5E5C57;
+  --cds-shadow-popover:0 6px 20px rgba(31,30,29,.14);
+  --font-anthropic-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --font-anthropic-serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --cds-font-size-caption:.8125rem; --cds-font-size-body:.9375rem; --cds-font-size-heading:1.0625rem; --cds-font-size-title:1.75rem;
+  --cds-font-weight-medium:500; --cds-gap-xs:4px; --cds-gap-sm:8px; --cds-gap-md:16px; --cds-gap-lg:28px;
+  --cds-pad-xs:6px; --cds-pad-sm:10px; --cds-pad-md:14px; --cds-pad-lg:18px; --cds-radius:8px;
+  --cds-dur-slow:600ms; --cds-ease-out:cubic-bezier(.2,.7,.2,1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-bg:#19181D; --color-fg:#ECE9F2; --color-fg-muted:#A9A4B3; --color-panel:#22212A; --color-border-line:#36343F;
+  --color-bad:#FF6B5E; --cds-border:#36343F; --cds-chart-axis:#7C7887; --cds-chart-grid:#2C2B34; --cds-chart-muted:#5C5966;
+  --cds-chart-reference:#9080FF; --cds-chart-status-critical:#FF6B5E; --cds-surface-popover:#2A2933; --cds-text-secondary:#A9A4B3;
+  --cds-shadow-popover:0 6px 20px rgba(0,0,0,.45); color-scheme:dark; } }
+:root[data-theme="dark"] { --color-bg:#19181D; --color-fg:#ECE9F2; --color-fg-muted:#A9A4B3; --color-panel:#22212A; --color-border-line:#36343F;
+  --color-bad:#FF6B5E; --cds-border:#36343F; --cds-chart-axis:#7C7887; --cds-chart-grid:#2C2B34; --cds-chart-muted:#5C5966;
+  --cds-chart-reference:#9080FF; --cds-chart-status-critical:#FF6B5E; --cds-surface-popover:#2A2933; --cds-text-secondary:#A9A4B3;
+  --cds-shadow-popover:0 6px 20px rgba(0,0,0,.45); color-scheme:dark; }
+* { box-sizing:border-box; }
+html { scroll-padding-top:env(safe-area-inset-top,0px); }
+body { margin:0; background:var(--color-bg); color:var(--color-fg); font:15px/1.5 var(--font-anthropic-sans); -webkit-font-smoothing:antialiased; }
+#dash-root { padding-block:max(20px,env(safe-area-inset-top,0px)) 48px; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+img { max-width:100%; }
+[hidden] { display:none !important; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+/* Stand-in for the dashboard runtime: the data is inlined, so every source is ready at once. */
+window.dash = (() => {
+  const DATA = {"comments":[{"id":1,"education":"Tertiary","work":"Trading","income":"500–1,000","heard_ai":"Yes","ai_view":"Agree","theme":"Conditional support","comment":"Can't explain; but I believe AI and big data might have some challenges"},{"id":2,"education":"No formal","work":"Services","income":"> 2,000","heard_ai":"Not sure","ai_view":"Neutral","theme":"Knowledge gap: \"I don't know enough\"","comment":"I don't know much about those tools (i.e. AI and big data)"},{"id":3,"education":"No formal","work":"Agriculture","income":"< 500","heard_ai":"No","ai_view":"Strongly disagree","theme":"Harmful or unsafe for people","comment":"The use of this so called AI and big data will cause more harm than good"},{"id":4,"education":"Secondary","work":"Agriculture","income":"500–1,000","heard_ai":"Not sure","ai_view":"Neutral","theme":"Knowledge gap: \"I don't know enough\"","comment":"I don't know much about AI and big data systems"},{"id":5,"education":"No formal","work":"Artisanal","income":"500–1,000","heard_ai":"Not sure","ai_view":"Strongly disagree","theme":"AI as a tool for cheating or manipulation","comment":"The whitemen developed AI and big data to dupe and steal from people"},{"id":7,"education":"No formal","work":"Services","income":"< 500","heard_ai":"Not sure","ai_view":"Strongly disagree","theme":"Harmful or unsafe for people","comment":"AI and big data could bring about more problems to humans"},{"id":8,"education":"Vocational","work":"Services","income":"500–1,000","heard_ai":"No","ai_view":"Disagree","theme":"Prefer manual or human collection","comment":"Tax collecting should be cash based to ensure its effectiveness"},{"id":9,"education":"No formal","work":"Agriculture","income":"> 2,000","heard_ai":"Not sure","ai_view":"Strongly disagree","theme":"Harmful or unsafe for people","comment":"AI and big data is dangerous to humans"},{"id":10,"education":"No formal","work":"Agriculture","income":"500–1,000","heard_ai":"Not sure","ai_view":"Neutral","theme":"AI as a tool for cheating or manipulation","comment":"Very sure AI and big data is invented to cheat people"},{"id":11,"education":"No formal","work":"Services","income":"500–1,000","heard_ai":"No","ai_view":"Strongly disagree","theme":"Harmful or unsafe for people","comment":"AI and big data is bad; it will not ensure fairness"},{"id":12,"education":"Secondary","work":"Trading","income":"> 2,000","heard_ai":"Yes","ai_view":"Neutral","theme":"AI as a tool for cheating or manipulation","comment":"AI and big data can be manipulated"},{"id":13,"education":"Tertiary","work":"Artisanal","income":"1,001–2,000","heard_ai":"Yes","ai_view":"Strongly agree","theme":"Positive: efficiency, fairness, convenience","comment":"AI and big data will make my tax collection and payment easier"},{"id":14,"education":"Vocational","work":"Services","income":"—","heard_ai":"No","ai_view":"Neutral","theme":"Knowledge gap: \"I don't know enough\"","comment":"I don't know anything about AI and big data"},{"id":15,"education":"No formal","work":"Artisanal","income":"500–1,000","heard_ai":"Yes","ai_view":"Strongly agree","theme":"Positive: efficiency, fairness, convenience","comment":"AI is more efficient than the manual system of tax collection"},{"id":17,"education":"Secondary","work":"Agriculture","income":"500–1,000","heard_ai":"Not sure","ai_view":"Neutral","theme":"AI as a tool for cheating or manipulation","comment":"I don't trust the AI and Big data systems"},{"id":18,"education":"No formal","work":"Trading","income":"1,001–2,000","heard_ai":"No","ai_view":"Strongly disagree","theme":"Harmful or unsafe for people","comment":"AI and Big data is not safe for use in human institutions"},{"id":19,"education":"No formal","work":"Trading","income":"> 2,000","heard_ai":"No","ai_view":"Neutral","theme":"AI as a tool for cheating or manipulation","comment":"AI and big data can be used by the government to cheat people"},{"id":20,"education":"Vocational","work":"Artisanal","income":"500–1,000","heard_ai":"Not sure","ai_view":"Neutral","theme":"Knowledge gap: \"I don't know enough\"","comment":"I don't have indept knowledge on AI and Big data, so I can't explain"},{"id":21,"education":"No formal","work":"Artisanal","income":"> 2,000","heard_ai":"Not sure","ai_view":"Strongly disagree","theme":"Prefer manual or human collection","comment":"We don't need any AI or big data in the world to assist us to do things"},{"id":22,"education":"No formal","work":"Artisanal","income":"> 2,000","heard_ai":"No","ai_view":"Strongly disagree","theme":"Prefer manual or human collection","comment":"Humans are more efficient than AI and Big Data"},{"id":23,"education":"No formal","work":"Artisanal","income":"500–1,000","heard_ai":"Not sure","ai_view":"Disagree","theme":"Harmful or unsafe for people","comment":"The use of AI will lead to dire consequences in the future"},{"id":24,"education":"Tertiary","work":"Artisanal","income":"1,001–2,000","heard_ai":"Not sure","ai_view":"Neutral","theme":"AI as a tool for cheating or manipulation","comment":"Artificial manipulation things can affect people in the future"},{"id":25,"education":"No formal","work":"Artisanal","income":"> 2,000","heard_ai":"Not sure","ai_view":"Strongly disagree","theme":"AI as a tool for cheating or manipulation","comment":"AI and big data smart ways to cheat people"},{"id":26,"education":"Tertiary","work":"Trading","income":"1,001–2,000","heard_ai":"Yes","ai_view":"Neutral","theme":"AI as a tool for cheating or manipulation","comment":"AI will know about your personal information and later use it against you"},{"id":27,"education":"Vocational","work":"Services","income":"1,001–2,000","heard_ai":"Not sure","ai_view":"Agree","theme":"Knowledge gap: \"I don't know enough\"","comment":"I don't know much about AI and big data, but I believe tax should be collected directly"},{"id":28,"education":"No formal","work":"Services","income":"> 2,000","heard_ai":"Not sure","ai_view":"Neutral","theme":"Positive: efficiency, fairness, convenience","comment":"AI and Big data will bring change in tax collection in the country"},{"id":29,"education":"Secondary","work":"Trading","income":"1,001–2,000","heard_ai":"Yes","ai_view":"Neutral","theme":"Futile while institutions stay corrupt","comment":"The use of AI and big data in tax collection will yield no positive result"},{"id":30,"education":"No formal","work":"Trading","income":"1,001–2,000","heard_ai":"No","ai_view":"Strongly disagree","theme":"Prefer manual or human collection","comment":"Direct tax collection of tax by tax collectors is the best"},{"id":31,"education":"Secondary","work":"Services","income":"1,001–2,000","heard_ai":"Yes","ai_view":"Neutral","theme":"Knowledge gap: \"I don't know enough\"","comment":"Don't understand the concepts of AI and big data properly"},{"id":32,"education":"No formal","work":"Services","income":"> 2,000","heard_ai":"Yes","ai_view":"Neutral","theme":"Futile while institutions stay corrupt","comment":"The situation is going to be the same; the same corrupt people will use the system"},{"id":33,"education":"No formal","work":"Artisanal","income":"1,001–2,000","heard_ai":"No","ai_view":"Strongly disagree","theme":"AI as a tool for cheating or manipulation","comment":"It will rather aid cheating"},{"id":34,"education":"No formal","work":"Artisanal","income":"> 2,000","heard_ai":"Not sure","ai_view":"Disagree","theme":"AI as a tool for cheating or manipulation","comment":"Don't trust the AI and Big data system"},{"id":35,"education":"No formal","work":"Services","income":"1,001–2,000","heard_ai":"Yes","ai_view":"Agree","theme":"Conditional support","comment":"Government may not give full support to AI and big data in tax collections"},{"id":36,"education":"Tertiary","work":"Services","income":"1,001–2,000","heard_ai":"Yes","ai_view":"Strongly agree","theme":"Positive: efficiency, fairness, convenience","comment":"A good AI and big data system will eliminate corruption and cheating in tax payments"},{"id":37,"education":"Secondary","work":"Trading","income":"500–1,000","heard_ai":"Not sure","ai_view":"Neutral","theme":"Futile while institutions stay corrupt","comment":"AI and Big data will make no difference in a corrupt institutions"},{"id":38,"education":"Secondary","work":"Trading","income":"> 2,000","heard_ai":"Yes","ai_view":"Neutral","theme":"Futile while institutions stay corrupt","comment":"AI and Big data can be used in Western World and not in Africa"},{"id":39,"education":"No formal","work":"Artisanal","income":"—","heard_ai":"Yes","ai_view":"Strongly agree","theme":"Positive: efficiency, fairness, convenience","comment":"The use of technology in tax collection is the most efficient means"},{"id":40,"education":"Vocational","work":"Artisanal","income":"> 2,000","heard_ai":"Yes","ai_view":"Agree","theme":"Conditional support","comment":"AI and big data will only work better if there is more education"},{"id":41,"education":"No formal","work":"Artisanal","income":"500–1,000","heard_ai":"Yes","ai_view":"Agree","theme":"Conditional support","comment":"AI and Big data may have some limitation to the collection of taxes"},{"id":42,"education":"No formal","work":"Agriculture","income":"1,001–2,000","heard_ai":"No","ai_view":"Strongly disagree","theme":"Knowledge gap: \"I don't know enough\"","comment":"Don't understand why AI and Big data should be used in tax collection"},{"id":43,"education":"No formal","work":"Artisanal","income":"1,001–2,000","heard_ai":"No","ai_view":"Disagree","theme":"AI as a tool for cheating or manipulation","comment":"AI and big data is only going to boost thievery in the tax system"},{"id":44,"education":"No formal","work":"Trading","income":"> 2,000","heard_ai":"Not sure","ai_view":"Neutral","theme":"Prefer manual or human collection","comment":"Rather employ people to do tax collection than use AI and big data systems"},{"id":45,"education":"Vocational","work":"Artisanal","income":"1,001–2,000","heard_ai":"No","ai_view":"Neutral","theme":"Knowledge gap: \"I don't know enough\"","comment":"Have never heard about AI and Big data"},{"id":46,"education":"No formal","work":"Services","income":"> 2,000","heard_ai":"Not sure","ai_view":"Disagree","theme":"Harmful or unsafe for people","comment":"AI and Big data is not the best way out in tax collection"},{"id":47,"education":"Vocational","work":"Services","income":"1,001–2,000","heard_ai":"Not sure","ai_view":"Disagree","theme":"Prefer manual or human collection","comment":"I rather support manual/direct tax collection"},{"id":48,"education":"Vocational","work":"Trading","income":"> 2,000","heard_ai":"Not sure","ai_view":"Disagree","theme":"Futile while institutions stay corrupt","comment":"Either tax is collected through AI and big data or not, the value is the same"},{"id":49,"education":"Secondary","work":"Trading","income":"1,001–2,000","heard_ai":"Yes","ai_view":"Agree","theme":"Positive: efficiency, fairness, convenience","comment":"It is sometimes overly time consuming going to the revenue office to pay tax"},{"id":50,"education":"Vocational","work":"Artisanal","income":"1,001–2,000","heard_ai":"Yes","ai_view":"Agree","theme":"Conditional support","comment":"AI and Big data should not be the only means of tax collection"},{"id":51,"education":"Vocational","work":"Trading","income":"> 2,000","heard_ai":"Not sure","ai_view":"Neutral","theme":"Knowledge gap: \"I don't know enough\"","comment":"I can't tell whether or not the AI and Big data will make any difference"},{"id":52,"education":"No formal","work":"Trading","income":"> 2,000","heard_ai":"Yes","ai_view":"Neutral","theme":"Futile while institutions stay corrupt","comment":"AI and Big data will make little change, but that still will not be enough"},{"id":53,"education":"Vocational","work":"Artisanal","income":"> 2,000","heard_ai":"Yes","ai_view":"Strongly disagree","theme":"Harmful or unsafe for people","comment":"AI and big data is not the safest means of collecting tax"}],"crosstab":[{"table":"edu_x_heard","row":"No formal education","ri":0,"col":"Heard of AI","ci":0,"n":6},{"table":"edu_x_heard","row":"No formal education","ri":0,"col":"Not sure","ci":1,"n":12},{"table":"edu_x_heard","row":"No formal education","ri":0,"col":"Never heard","ci":2,"n":9},{"table":"edu_x_heard","row":"Vocational","ri":1,"col":"Heard of AI","ci":0,"n":3},{"table":"edu_x_heard","row":"Vocational","ri":1,"col":"Not sure","ci":1,"n":5},{"table":"edu_x_heard","row":"Vocational","ri":1,"col":"Never heard","ci":2,"n":3},{"table":"edu_x_heard","row":"Secondary","ri":2,"col":"Heard of AI","ci":0,"n":6},{"table":"edu_x_heard","row":"Secondary","ri":2,"col":"Not sure","ci":1,"n":3},{"table":"edu_x_heard","row":"Secondary","ri":2,"col":"Never heard","ci":2,"n":0},{"table":"edu_x_heard","row":"Tertiary","ri":3,"col":"Heard of AI","ci":0,"n":4},{"table":"edu_x_heard","row":"Tertiary","ri":3,"col":"Not sure","ci":1,"n":1},{"table":"edu_x_heard","row":"Tertiary","ri":3,"col":"Never heard","ci":2,"n":0},{"table":"heard_x_view","row":"Heard of AI","ri":0,"col":"Strongly agree","ci":0,"n":4},{"table":"heard_x_view","row":"Heard of AI","ri":0,"col":"Agree","ci":1,"n":6},{"table":"heard_x_view","row":"Heard of AI","ri":0,"col":"Neutral","ci":2,"n":7},{"table":"heard_x_view","row":"Heard of AI","ri":0,"col":"Disagree","ci":3,"n":0},{"table":"heard_x_view","row":"Heard of AI","ri":0,"col":"Strongly disagree","ci":4,"n":1},{"table":"heard_x_view","row":"Not sure","ri":1,"col":"Strongly agree","ci":0,"n":0},{"table":"heard_x_view","row":"Not sure","ri":1,"col":"Agree","ci":1,"n":1},{"table":"heard_x_view","row":"Not sure","ri":1,"col":"Neutral","ci":2,"n":10},{"table":"heard_x_view","row":"Not sure","ri":1,"col":"Disagree","ci":3,"n":5},{"table":"heard_x_view","row":"Not sure","ri":1,"col":"Strongly disagree","ci":4,"n":5},{"table":"heard_x_view","row":"Never heard","ri":2,"col":"Strongly agree","ci":0,"n":0},{"table":"heard_x_view","row":"Never heard","ri":2,"col":"Agree","ci":1,"n":0},{"table":"heard_x_view","row":"Never heard","ri":2,"col":"Neutral","ci":2,"n":3},{"table":"heard_x_view","row":"Never heard","ri":2,"col":"Disagree","ci":3,"n":2},{"table":"heard_x_view","row":"Never heard","ri":2,"col":"Strongly disagree","ci":4,"n":7},{"table":"income_x_momo","row":"Below GH₵500","ri":0,"col":"Yes, definitely","ci":0,"n":0},{"table":"income_x_momo","row":"Below GH₵500","ri":0,"col":"Yes, with concerns","ci":1,"n":1},{"table":"income_x_momo","row":"Below GH₵500","ri":0,"col":"Not sure","ci":2,"n":0},{"table":"income_x_momo","row":"Below GH₵500","ri":0,"col":"No, prefer cash","ci":3,"n":1},{"table":"income_x_momo","row":"GH₵500–1,000","ri":1,"col":"Yes, definitely","ci":0,"n":5},{"table":"income_x_momo","row":"GH₵500–1,000","ri":1,"col":"Yes, with concerns","ci":1,"n":4},{"table":"income_x_momo","row":"GH₵500–1,000","ri":1,"col":"Not sure","ci":2,"n":0},{"table":"income_x_momo","row":"GH₵500–1,000","ri":1,"col":"No, prefer cash","ci":3,"n":4},{"table":"income_x_momo","row":"GH₵1,001–2,000","ri":2,"col":"Yes, definitely","ci":0,"n":10},{"table":"income_x_momo","row":"GH₵1,001–2,000","ri":2,"col":"Yes, with concerns","ci":1,"n":3},{"table":"income_x_momo","row":"GH₵1,001–2,000","ri":2,"col":"Not sure","ci":2,"n":1},{"table":"income_x_momo","row":"GH₵1,001–2,000","ri":2,"col":"No, prefer cash","ci":3,"n":3},{"table":"income_x_momo","row":"Above GH₵2,000","ri":3,"col":"Yes, definitely","ci":0,"n":6},{"table":"income_x_momo","row":"Above GH₵2,000","ri":3,"col":"Yes, with concerns","ci":1,"n":11},{"table":"income_x_momo","row":"Above GH₵2,000","ri":3,"col":"Not sure","ci":2,"n":0},{"table":"income_x_momo","row":"Above GH₵2,000","ri":3,"col":"No, prefer cash","ci":3,"n":2},{"table":"edu_x_view","row":"No formal education","ri":0,"col":"Strongly agree","ci":0,"n":2},{"table":"edu_x_view","row":"No formal education","ri":0,"col":"Agree","ci":1,"n":2},{"table":"edu_x_view","row":"No formal education","ri":0,"col":"Neutral","ci":2,"n":7},{"table":"edu_x_view","row":"No formal education","ri":0,"col":"Disagree","ci":3,"n":4},{"table":"edu_x_view","row":"No formal education","ri":0,"col":"Strongly disagree","ci":4,"n":12},{"table":"edu_x_view","row":"Vocational","ri":1,"col":"Strongly agree","ci":0,"n":0},{"table":"edu_x_view","row":"Vocational","ri":1,"col":"Agree","ci":1,"n":3},{"table":"edu_x_view","row":"Vocational","ri":1,"col":"Neutral","ci":2,"n":4},{"table":"edu_x_view","row":"Vocational","ri":1,"col":"Disagree","ci":3,"n":3},{"table":"edu_x_view","row":"Vocational","ri":1,"col":"Strongly disagree","ci":4,"n":1},{"table":"edu_x_view","row":"Secondary","ri":2,"col":"Strongly agree","ci":0,"n":0},{"table":"edu_x_view","row":"Secondary","ri":2,"col":"Agree","ci":1,"n":1},{"table":"edu_x_view","row":"Secondary","ri":2,"col":"Neutral","ci":2,"n":7},{"table":"edu_x_view","row":"Secondary","ri":2,"col":"Disagree","ci":3,"n":0},{"table":"edu_x_view","row":"Secondary","ri":2,"col":"Strongly disagree","ci":4,"n":0},{"table":"edu_x_view","row":"Tertiary","ri":3,"col":"Strongly agree","ci":0,"n":2},{"table":"edu_x_view","row":"Tertiary","ri":3,"col":"Agree","ci":1,"n":1},{"table":"edu_x_view","row":"Tertiary","ri":3,"col":"Neutral","ci":2,"n":2},{"table":"edu_x_view","row":"Tertiary","ri":3,"col":"Disagree","ci":3,"n":0},{"table":"edu_x_view","row":"Tertiary","ri":3,"col":"Strongly disagree","ci":4,"n":0},{"table":"services_x_frequency","row":"Mobile money","ri":0,"col":"Daily","ci":0,"n":21},{"table":"services_x_frequency","row":"Mobile money","ri":0,"col":"Weekly","ci":1,"n":5},{"table":"services_x_frequency","row":"Mobile money","ri":0,"col":"Monthly","ci":2,"n":7},{"table":"services_x_frequency","row":"Mobile money","ri":0,"col":"Occasionally","ci":3,"n":17},{"table":"services_x_frequency","row":"Mobile money","ri":0,"col":"Never","ci":4,"n":1},{"table":"services_x_frequency","row":"Utility bills","ri":1,"col":"Daily","ci":0,"n":11},{"table":"services_x_frequency","row":"Utility bills","ri":1,"col":"Weekly","ci":1,"n":2},{"table":"services_x_frequency","row":"Utility bills","ri":1,"col":"Monthly","ci":2,"n":5},{"table":"services_x_frequency","row":"Utility bills","ri":1,"col":"Occasionally","ci":3,"n":6},{"table":"services_x_frequency","row":"Utility bills","ri":1,"col":"Never","ci":4,"n":1},{"table":"services_x_frequency","row":"Market transactions","ri":2,"col":"Daily","ci":0,"n":9},{"table":"services_x_frequency","row":"Market transactions","ri":2,"col":"Weekly","ci":1,"n":3},{"table":"services_x_frequency","row":"Market transactions","ri":2,"col":"Monthly","ci":2,"n":4},{"table":"services_x_frequency","row":"Market transactions","ri":2,"col":"Occasionally","ci":3,"n":7},{"table":"services_x_frequency","row":"Market transactions","ri":2,"col":"Never","ci":4,"n":0},{"table":"services_x_frequency","row":"Social media for business","ri":3,"col":"Daily","ci":0,"n":2},{"table":"services_x_frequency","row":"Social media for business","ri":3,"col":"Weekly","ci":1,"n":2},{"table":"services_x_frequency","row":"Social media for business","ri":3,"col":"Monthly","ci":2,"n":2},{"table":"services_x_frequency","row":"Social media for business","ri":3,"col":"Occasionally","ci":3,"n":4},{"table":"services_x_frequency","row":"Social media for business","ri":3,"col":"Never","ci":4,"n":0}],"informal_freq":[{"q":"education","order":0,"key":"none","label":"No formal education","n":27,"base":53,"pct":50.9,"lo":37.9,"hi":63.9},{"q":"education","order":1,"key":"vocational","label":"Vocational","n":11,"base":53,"pct":20.8,"lo":12.0,"hi":33.5},{"q":"education","order":2,"key":"secondary","label":"Secondary","n":9,"base":53,"pct":17.0,"lo":9.2,"hi":29.2},{"q":"education","order":3,"key":"tertiary","label":"Tertiary","n":6,"base":53,"pct":11.3,"lo":5.3,"hi":22.6},{"q":"business","order":0,"key":"trading","label":"Trading","n":15,"base":53,"pct":28.3,"lo":18.0,"hi":41.6},{"q":"business","order":1,"key":"artisanal","label":"Artisanal work","n":18,"base":53,"pct":34.0,"lo":22.7,"hi":47.4},{"q":"business","order":2,"key":"services","label":"Services","n":14,"base":53,"pct":26.4,"lo":16.4,"hi":39.6},{"q":"business","order":3,"key":"agriculture","label":"Agriculture","n":6,"base":53,"pct":11.3,"lo":5.3,"hi":22.6},{"q":"income","order":0,"key":"below_500","label":"Below GH₵500","n":2,"base":51,"pct":3.9,"lo":1.1,"hi":13.2},{"q":"income","order":1,"key":"500-1000","label":"GH₵500–1,000","n":13,"base":51,"pct":25.5,"lo":15.5,"hi":38.9},{"q":"income","order":2,"key":"1001-2000","label":"GH₵1,001–2,000","n":17,"base":51,"pct":33.3,"lo":22.0,"hi":47.0},{"q":"income","order":3,"key":"above_2000","label":"Above GH₵2,000","n":19,"base":51,"pct":37.3,"lo":25.3,"hi":51.0},{"q":"services","order":0,"key":"a","label":"Mobile money","n":51,"base":52,"pct":98.1,"lo":89.9,"hi":99.7},{"q":"services","order":1,"key":"b","label":"Utility bills","n":25,"base":52,"pct":48.1,"lo":35.1,"hi":61.3},{"q":"services","order":2,"key":"c","label":"Market transactions","n":23,"base":52,"pct":44.2,"lo":31.6,"hi":57.7},{"q":"services","order":3,"key":"d","label":"Social media for business","n":10,"base":52,"pct":19.2,"lo":10.8,"hi":31.9},{"q":"frequency","order":0,"key":"daily","label":"Daily","n":22,"base":53,"pct":41.5,"lo":29.3,"hi":54.9},{"q":"frequency","order":1,"key":"weekly","label":"Weekly","n":5,"base":53,"pct":9.4,"lo":4.1,"hi":20.3},{"q":"frequency","order":2,"key":"monthly","label":"Monthly","n":8,"base":53,"pct":15.1,"lo":7.9,"hi":27.1},{"q":"frequency","order":3,"key":"occasionally","label":"Occasionally","n":17,"base":53,"pct":32.1,"lo":21.1,"hi":45.5},{"q":"frequency","order":4,"key":"never","label":"Never","n":1,"base":53,"pct":1.9,"lo":0.3,"hi":9.9},{"q":"data_helpful","order":0,"key":"strongly_agree","label":"Strongly agree","n":9,"base":52,"pct":17.3,"lo":9.4,"hi":29.7},{"q":"data_helpful","order":1,"key":"agree","label":"Agree","n":19,"base":52,"pct":36.5,"lo":24.8,"hi":50.1},{"q":"data_helpful","order":2,"key":"neutral","label":"Neutral","n":12,"base":52,"pct":23.1,"lo":13.7,"hi":36.1},{"q":"data_helpful","order":3,"key":"disagree","label":"Disagree","n":8,"base":52,"pct":15.4,"lo":8.0,"hi":27.5},{"q":"data_helpful","order":4,"key":"strongly_disagree","label":"Strongly disagree","n":4,"base":52,"pct":7.7,"lo":3.0,"hi":18.2},{"q":"concerns","order":0,"key":"a","label":"Privacy","n":31,"base":52,"pct":59.6,"lo":46.1,"hi":71.8},{"q":"concerns","order":1,"key":"b","label":"Data security","n":23,"base":52,"pct":44.2,"lo":31.6,"hi":57.7},{"q":"concerns","order":2,"key":"c","label":"Misuse of data","n":26,"base":52,"pct":50.0,"lo":36.9,"hi":63.1},{"q":"concerns","order":3,"key":"d","label":"Lack of transparency","n":17,"base":52,"pct":32.7,"lo":21.5,"hi":46.2},{"q":"concerns","order":4,"key":"e","label":"Don't know","n":12,"base":52,"pct":23.1,"lo":13.7,"hi":36.1},{"q":"share_data","order":0,"key":"yes_definitely","label":"Yes, definitely","n":9,"base":52,"pct":17.3,"lo":9.4,"hi":29.7},{"q":"share_data","order":1,"key":"yes_conditions","label":"Yes, with conditions","n":14,"base":52,"pct":26.9,"lo":16.8,"hi":40.3},{"q":"share_data","order":2,"key":"not_sure","label":"Not sure","n":16,"base":52,"pct":30.8,"lo":19.9,"hi":44.3},{"q":"share_data","order":3,"key":"no","label":"No","n":13,"base":52,"pct":25.0,"lo":15.2,"hi":38.2},{"q":"momo","order":0,"key":"yes_definitely","label":"Yes, definitely","n":22,"base":53,"pct":41.5,"lo":29.3,"hi":54.9},{"q":"momo","order":1,"key":"yes_concerns","label":"Yes, with concerns","n":20,"base":53,"pct":37.7,"lo":25.9,"hi":51.2},{"q":"momo","order":2,"key":"not_sure","label":"Not sure","n":1,"base":53,"pct":1.9,"lo":0.3,"hi":9.9},{"q":"momo","order":3,"key":"prefer_cash","label":"No, prefer cash","n":10,"base":53,"pct":18.9,"lo":10.6,"hi":31.4},{"q":"cash_reasons","order":0,"key":"a","label":"Easier to manage","n":11,"base":18,"pct":61.1,"lo":38.6,"hi":79.7},{"q":"cash_reasons","order":1,"key":"b","label":"Don't trust digital","n":12,"base":18,"pct":66.7,"lo":43.7,"hi":83.7},{"q":"cash_reasons","order":2,"key":"c","label":"No mobile phone","n":1,"base":18,"pct":5.6,"lo":1.0,"hi":25.8},{"q":"cash_reasons","order":3,"key":"d","label":"Lack of awareness","n":0,"base":18,"pct":0.0,"lo":0.0,"hi":17.6},{"q":"should_pay","order":0,"key":"yes","label":"Yes","n":45,"base":53,"pct":84.9,"lo":72.9,"hi":92.1},{"q":"should_pay","order":1,"key":"no","label":"No","n":2,"base":53,"pct":3.8,"lo":1.0,"hi":12.8},{"q":"should_pay","order":2,"key":"not_sure","label":"Not sure","n":6,"base":53,"pct":11.3,"lo":5.3,"hi":22.6},{"q":"benefits","order":0,"key":"a","label":"Roads & infrastructure","n":31,"base":52,"pct":59.6,"lo":46.1,"hi":71.8},{"q":"benefits","order":1,"key":"b","label":"Healthcare","n":29,"base":52,"pct":55.8,"lo":42.3,"hi":68.4},{"q":"benefits","order":2,"key":"c","label":"Education","n":30,"base":52,"pct":57.7,"lo":44.2,"hi":70.1},{"q":"benefits","order":3,"key":"d","label":"Security & safety","n":26,"base":52,"pct":50.0,"lo":36.9,"hi":63.1},{"q":"benefits","order":4,"key":"e","label":"Don't know","n":22,"base":52,"pct":42.3,"lo":29.9,"hi":55.8},{"q":"barriers","order":0,"key":"a","label":"Don't know how to pay","n":15,"base":53,"pct":28.3,"lo":18.0,"hi":41.6},{"q":"barriers","order":1,"key":"b","label":"Fear of audit","n":27,"base":53,"pct":50.9,"lo":37.9,"hi":63.9},{"q":"barriers","order":2,"key":"c","label":"Distrust of government","n":39,"base":53,"pct":73.6,"lo":60.4,"hi":83.6},{"q":"barriers","order":3,"key":"d","label":"Taxes too high","n":31,"base":53,"pct":58.5,"lo":45.1,"hi":70.7},{"q":"barriers","order":4,"key":"e","label":"Won't make a difference","n":40,"base":53,"pct":75.5,"lo":62.4,"hi":85.1},{"q":"barriers","order":5,"key":"f","label":"Other","n":1,"base":53,"pct":1.9,"lo":0.3,"hi":9.9},{"q":"heard_ai","order":0,"key":"yes","label":"Yes","n":19,"base":52,"pct":36.5,"lo":24.8,"hi":50.1},{"q":"heard_ai","order":1,"key":"not_sure","label":"Not sure","n":21,"base":52,"pct":40.4,"lo":28.2,"hi":53.9},{"q":"heard_ai","order":2,"key":"no","label":"No","n":12,"base":52,"pct":23.1,"lo":13.7,"hi":36.1},{"q":"ai_view","order":0,"key":"strongly_agree","label":"Strongly agree","n":4,"base":51,"pct":7.8,"lo":3.1,"hi":18.5},{"q":"ai_view","order":1,"key":"agree","label":"Agree","n":7,"base":51,"pct":13.7,"lo":6.8,"hi":25.7},{"q":"ai_view","order":2,"key":"neutral","label":"Neutral","n":20,"base":51,"pct":39.2,"lo":27.0,"hi":52.9},{"q":"ai_view","order":3,"key":"disagree","label":"Disagree","n":7,"base":51,"pct":13.7,"lo":6.8,"hi":25.7},{"q":"ai_view","order":4,"key":"strongly_disagree","label":"Strongly disagree","n":13,"base":51,"pct":25.5,"lo":15.5,"hi":38.9},{"q":"support","order":0,"key":"a","label":"Training","n":29,"base":51,"pct":56.9,"lo":43.3,"hi":69.5},{"q":"support","order":1,"key":"b","label":"Affordable devices","n":35,"base":51,"pct":68.6,"lo":55.0,"hi":79.7},{"q":"support","order":2,"key":"c","label":"Reliable internet","n":32,"base":51,"pct":62.7,"lo":49.0,"hi":74.7},{"q":"support","order":3,"key":"d","label":"Clear government guidelines","n":36,"base":51,"pct":70.6,"lo":57.0,"hi":81.3},{"q":"support","order":4,"key":"e","label":"Other (mostly: keep it manual)","n":4,"base":51,"pct":7.8,"lo":3.1,"hi":18.5}],"mtn":[{"key":"uses_ai","section":"Role of technology","question":"How MTN uses AI and big data today","answer":"Customer analytics"},{"key":"uses_ai","section":"Role of technology","question":"How MTN uses AI and big data today","answer":"Fraud detection (e.g., SIM-swap)"},{"key":"uses_ai","section":"Role of technology","question":"How MTN uses AI and big data today","answer":"Revenue management"},{"key":"challenge","section":"Role of technology","question":"Main challenge in integrating AI","answer":"Data privacy regulations"},{"key":"momo_value","section":"Role of technology","question":"How mobile-money data can help tax collection","answer":"Estimating earnings from income patterns"},{"key":"momo_value","section":"Role of technology","question":"How mobile-money data can help tax collection","answer":"Tracking payments and transfers"},{"key":"momo_value","section":"Role of technology","question":"How mobile-money data can help tax collection","answer":"Profiling business activity from transaction histories"},{"key":"build_tax_tool","section":"Role of technology","question":"Would MTN build an AI tax tool for workers?","answer":"No: outside the scope of MTN's operations"},{"key":"platform_optimisation","section":"Role of technology","question":"How to optimise MoMo for tax payment","answer":"Automatic tax deductions from mobile-money transactions"},{"key":"added_feature","section":"Role of technology","question":"Feature MTN could add","answer":"Real-time data sharing with GRA for compliance monitoring"},{"key":"worker_barrier","section":"Role of technology","question":"Why workers avoid digital payment","answer":"Transaction fees and no incentive to formalise"},{"key":"data_to_share","section":"Collaboration with GRA","question":"Data MTN is willing to share","answer":"Mobile-money transaction data (payment flows, transfers, volumes)"},{"key":"safeguards","section":"Collaboration with GRA","question":"Safeguards MTN requires","answer":"Legal frameworks"},{"key":"safeguards","section":"Collaboration with GRA","question":"Safeguards MTN requires","answer":"Data security measures"},{"key":"collaboration","section":"Collaboration with GRA","question":"How MTN can work with GRA","answer":"Provide aggregated transaction data for tax analysis"},{"key":"condition","section":"Collaboration with GRA","question":"Condition for collaborating","answer":"Clear data privacy and security regulations"},{"key":"inclusion","section":"Collaboration with GRA","question":"How MTN can widen digital inclusion","answer":"Expand mobile money to underserved areas"},{"key":"inclusion","section":"Collaboration with GRA","question":"How MTN can widen digital inclusion","answer":"Subsidised services for small businesses"},{"key":"policy_role","section":"Collaboration with GRA","question":"MTN's role in AI tax policy","answer":"Advisory role in policy formulation"},{"key":"policy_role","section":"Collaboration with GRA","question":"MTN's role in AI tax policy","answer":"Technology provider for AI solutions"},{"key":"foreseen_challenge","section":"Collaboration with GRA","question":"Challenge foreseen with GRA","answer":"Workers resisting digital platforms for fear of taxation"},{"key":"illiteracy_effects","section":"Literacy and compliance","question":"How illiteracy limits MoMo use","answer":"Limited understanding of mobile-money services"},{"key":"illiteracy_effects","section":"Literacy and compliance","question":"How illiteracy limits MoMo use","answer":"Difficulty navigating payment or tax features"},{"key":"registration_barrier","section":"Literacy and compliance","question":"Barrier to digital business registration","answer":"Lack of access to smartphones or computers"},{"key":"literacy_solution","section":"Solutions","question":"Answer to low digital literacy","answer":"Training workshops in local communities"},{"key":"open_answer","section":"Solutions","question":"Open-ended advice","answer":"Left blank"}],"prof_freq":[{"q":"residence","order":0,"label":"Ghana","n":19,"base":21,"pct":90.5},{"q":"residence","order":1,"label":"Canada","n":2,"base":21,"pct":9.5},{"q":"affiliation","order":0,"label":"Private sector","n":14,"base":21,"pct":66.7},{"q":"affiliation","order":1,"label":"Government","n":5,"base":21,"pct":23.8},{"q":"affiliation","order":2,"label":"Academia","n":2,"base":21,"pct":9.5},{"q":"system_effectiveness","order":0,"label":"Very effective","n":0,"base":21,"pct":0.0},{"q":"system_effectiveness","order":1,"label":"Moderately effective","n":7,"base":21,"pct":33.3},{"q":"system_effectiveness","order":2,"label":"Ineffective","n":10,"base":21,"pct":47.6},{"q":"system_effectiveness","order":3,"label":"Very ineffective","n":4,"base":21,"pct":19.0},{"q":"mts_optimism","order":0,"label":"Very optimistic","n":0,"base":21,"pct":0.0},{"q":"mts_optimism","order":1,"label":"Somewhat optimistic","n":9,"base":21,"pct":42.9},{"q":"mts_optimism","order":2,"label":"Neutral","n":8,"base":21,"pct":38.1},{"q":"mts_optimism","order":3,"label":"Not very optimistic","n":4,"base":21,"pct":19.0},{"q":"mts_optimism","order":4,"label":"Not optimistic at all","n":0,"base":21,"pct":0.0},{"q":"challenges","order":0,"label":"Poor record-keeping","n":20,"base":21,"pct":95.2},{"q":"challenges","order":1,"label":"Corruption in tax administration","n":16,"base":21,"pct":76.2},{"q":"challenges","order":2,"label":"Hard to identify and register businesses","n":15,"base":21,"pct":71.4},{"q":"challenges","order":3,"label":"Low tax awareness","n":15,"base":21,"pct":71.4},{"q":"challenges","order":4,"label":"Limited access to financial services","n":14,"base":21,"pct":66.7},{"q":"challenges","order":5,"label":"Resistance to taxation","n":13,"base":21,"pct":61.9},{"q":"challenges","order":6,"label":"Limited technological infrastructure","n":13,"base":21,"pct":61.9},{"q":"elevy","order":0,"label":"Needs refinement to be effective","n":7,"base":21,"pct":33.3},{"q":"elevy","order":1,"label":"Effective for some challenges","n":5,"base":21,"pct":23.8},{"q":"elevy","order":2,"label":"Potentially counterproductive","n":5,"base":21,"pct":23.8},{"q":"elevy","order":3,"label":"Ineffective for the informal sector","n":4,"base":21,"pct":19.0},{"q":"elevy","order":4,"label":"Delivered the required solution","n":0,"base":21,"pct":0.0},{"q":"encourage","order":0,"label":"Transparency in how taxes are used","n":8,"base":21,"pct":38.1},{"q":"encourage","order":1,"label":"Incentives for compliance","n":6,"base":21,"pct":28.6},{"q":"encourage","order":2,"label":"Public education on tax benefits","n":6,"base":21,"pct":28.6},{"q":"encourage","order":3,"label":"Lower tax rates","n":1,"base":21,"pct":4.8},{"q":"applications","order":0,"label":"ML for evasion detection","n":13,"base":21,"pct":61.9},{"q":"applications","order":1,"label":"Geospatial analysis","n":12,"base":21,"pct":57.1},{"q":"applications","order":2,"label":"Predictive revenue modelling","n":9,"base":21,"pct":42.9},{"q":"applications","order":3,"label":"NLP on social media","n":5,"base":21,"pct":23.8},{"q":"data_sources","order":0,"label":"Mobile money transactions","n":16,"base":21,"pct":76.2},{"q":"data_sources","order":1,"label":"Financial transactions (banks, cards)","n":16,"base":21,"pct":76.2},{"q":"data_sources","order":2,"label":"Government administrative data","n":10,"base":21,"pct":47.6},{"q":"data_sources","order":3,"label":"Social media","n":6,"base":21,"pct":28.6},{"q":"data_sources","order":4,"label":"Geospatial (satellite, GPS)","n":6,"base":21,"pct":28.6},{"q":"seen_success","order":0,"label":"Yes","n":10,"base":21,"pct":47.6},{"q":"seen_success","order":1,"label":"No","n":11,"base":21,"pct":52.4},{"q":"uses","order":0,"label":"Analysing financial transactions","n":19,"base":21,"pct":90.5},{"q":"uses","order":1,"label":"ML to detect evasion patterns","n":15,"base":21,"pct":71.4},{"q":"uses","order":2,"label":"Better taxpayer communication","n":15,"base":21,"pct":71.4},{"q":"uses","order":3,"label":"Flagging anomalous transactions","n":14,"base":21,"pct":66.7},{"q":"uses","order":4,"label":"Automating assessments","n":14,"base":21,"pct":66.7},{"q":"uses","order":5,"label":"Social media analysis","n":13,"base":21,"pct":61.9},{"q":"uses","order":6,"label":"Geospatial targeting","n":13,"base":21,"pct":61.9},{"q":"uses","order":7,"label":"Risk assessment","n":9,"base":21,"pct":42.9},{"q":"risks","order":0,"label":"Data privacy and security","n":18,"base":21,"pct":85.7},{"q":"risks","order":1,"label":"Lack of technical expertise","n":17,"base":21,"pct":81.0},{"q":"risks","order":2,"label":"Resistance within tax administration","n":17,"base":21,"pct":81.0},{"q":"risks","order":3,"label":"Ethical concerns in decisions","n":11,"base":21,"pct":52.4},{"q":"risks","order":4,"label":"Algorithmic bias","n":8,"base":21,"pct":38.1},{"q":"ai_feasibility","order":0,"label":"Highly feasible","n":5,"base":21,"pct":23.8},{"q":"ai_feasibility","order":1,"label":"Somewhat feasible","n":7,"base":21,"pct":33.3},{"q":"ai_feasibility","order":2,"label":"Feasible with major investment","n":9,"base":21,"pct":42.9},{"q":"ai_feasibility","order":3,"label":"Not feasible at present","n":0,"base":21,"pct":0.0},{"q":"policies","order":0,"label":"Public awareness campaigns","n":18,"base":21,"pct":85.7},{"q":"policies","order":1,"label":"Data protection and ethics rules","n":17,"base":21,"pct":81.0},{"q":"policies","order":2,"label":"Digital infrastructure","n":17,"base":21,"pct":81.0},{"q":"policies","order":3,"label":"AI and data-science talent","n":16,"base":21,"pct":76.2},{"q":"policies","order":4,"label":"Academia and private-sector collaboration","n":15,"base":21,"pct":71.4},{"q":"transparency","order":0,"label":"Stronger audit trails","n":17,"base":21,"pct":81.0},{"q":"transparency","order":1,"label":"Better data accuracy","n":17,"base":21,"pct":81.0},{"q":"transparency","order":2,"label":"Accountability and oversight","n":17,"base":21,"pct":81.0},{"q":"transparency","order":3,"label":"Less human discretion","n":16,"base":21,"pct":76.2},{"q":"transparency","order":4,"label":"Public access to tax information","n":15,"base":21,"pct":71.4},{"q":"outcomes","order":0,"label":"Broader tax base","n":12,"base":21,"pct":57.1},{"q":"outcomes","order":1,"label":"Revenue up 5–20%","n":5,"base":21,"pct":23.8},{"q":"outcomes","order":2,"label":"Lower compliance costs","n":4,"base":21,"pct":19.0},{"q":"ethics_themes","order":0,"label":"Data privacy and security","n":11,"base":16,"pct":68.8},{"q":"ethics_themes","order":1,"label":"Bias and fairness","n":5,"base":16,"pct":31.2},{"q":"ethics_themes","order":2,"label":"Transparency","n":3,"base":16,"pct":18.8},{"q":"ethics_themes","order":3,"label":"Education and communication","n":2,"base":16,"pct":12.5}],"prof_grid":[{"q":"tech_rating","row":"Electronic invoicing","ri":0,"col":"Very effective","ci":0,"n":13},{"q":"tech_rating","row":"Electronic invoicing","ri":0,"col":"Moderately effective","ci":1,"n":2},{"q":"tech_rating","row":"Electronic invoicing","ri":0,"col":"Slightly effective","ci":2,"n":4},{"q":"tech_rating","row":"Electronic invoicing","ri":0,"col":"Ineffective","ci":3,"n":2},{"q":"tech_rating","row":"Electronic invoicing","ri":0,"col":"Not familiar","ci":4,"n":0},{"q":"tech_rating","row":"Digital payment platforms","ri":1,"col":"Very effective","ci":0,"n":11},{"q":"tech_rating","row":"Digital payment platforms","ri":1,"col":"Moderately effective","ci":1,"n":7},{"q":"tech_rating","row":"Digital payment platforms","ri":1,"col":"Slightly effective","ci":2,"n":3},{"q":"tech_rating","row":"Digital payment platforms","ri":1,"col":"Ineffective","ci":3,"n":0},{"q":"tech_rating","row":"Digital payment platforms","ri":1,"col":"Not familiar","ci":4,"n":0},{"q":"tech_rating","row":"Mobile money","ri":2,"col":"Very effective","ci":0,"n":9},{"q":"tech_rating","row":"Mobile money","ri":2,"col":"Moderately effective","ci":1,"n":7},{"q":"tech_rating","row":"Mobile money","ri":2,"col":"Slightly effective","ci":2,"n":4},{"q":"tech_rating","row":"Mobile money","ri":2,"col":"Ineffective","ci":3,"n":0},{"q":"tech_rating","row":"Mobile money","ri":2,"col":"Not familiar","ci":4,"n":1},{"q":"tech_rating","row":"Geospatial analysis","ri":3,"col":"Very effective","ci":0,"n":6},{"q":"tech_rating","row":"Geospatial analysis","ri":3,"col":"Moderately effective","ci":1,"n":7},{"q":"tech_rating","row":"Geospatial analysis","ri":3,"col":"Slightly effective","ci":2,"n":7},{"q":"tech_rating","row":"Geospatial analysis","ri":3,"col":"Ineffective","ci":3,"n":1},{"q":"tech_rating","row":"Geospatial analysis","ri":3,"col":"Not familiar","ci":4,"n":0},{"q":"cash_limits","row":"Significantly increases revenue","ri":0,"col":"Strongly disagree","ci":0,"n":3},{"q":"cash_limits","row":"Significantly increases revenue","ri":0,"col":"Disagree","ci":1,"n":1},{"q":"cash_limits","row":"Significantly increases revenue","ri":0,"col":"Neutral","ci":2,"n":3},{"q":"cash_limits","row":"Significantly increases revenue","ri":0,"col":"Agree","ci":3,"n":12},{"q":"cash_limits","row":"Significantly increases revenue","ri":0,"col":"Strongly agree","ci":4,"n":2},{"q":"cash_limits","row":"Improves informal-sector compliance","ri":1,"col":"Strongly disagree","ci":0,"n":2},{"q":"cash_limits","row":"Improves informal-sector compliance","ri":1,"col":"Disagree","ci":1,"n":3},{"q":"cash_limits","row":"Improves informal-sector compliance","ri":1,"col":"Neutral","ci":2,"n":2},{"q":"cash_limits","row":"Improves informal-sector compliance","ri":1,"col":"Agree","ci":3,"n":12},{"q":"cash_limits","row":"Improves informal-sector compliance","ri":1,"col":"Strongly agree","ci":4,"n":2},{"q":"feasibility_policies","row":"Incentivise digital payments","ri":0,"col":"Highly feasible","ci":0,"n":7},{"q":"feasibility_policies","row":"Incentivise digital payments","ri":0,"col":"Feasible, some challenges","ci":1,"n":9},{"q":"feasibility_policies","row":"Incentivise digital payments","ri":0,"col":"Feasible, major investment","ci":2,"n":5},{"q":"feasibility_policies","row":"Incentivise digital payments","ri":0,"col":"Not feasible","ci":3,"n":0},{"q":"feasibility_policies","row":"Gradually limit cash","ri":1,"col":"Highly feasible","ci":0,"n":4},{"q":"feasibility_policies","row":"Gradually limit cash","ri":1,"col":"Feasible, some challenges","ci":1,"n":11},{"q":"feasibility_policies","row":"Gradually limit cash","ri":1,"col":"Feasible, major investment","ci":2,"n":6},{"q":"feasibility_policies","row":"Gradually limit cash","ri":1,"col":"Not feasible","ci":3,"n":0},{"q":"cashless_impact","row":"Workers' ability to operate","ri":0,"col":"Highly positive","ci":0,"n":5},{"q":"cashless_impact","row":"Workers' ability to operate","ri":0,"col":"Somewhat positive","ci":1,"n":12},{"q":"cashless_impact","row":"Workers' ability to operate","ri":0,"col":"Neutral","ci":2,"n":3},{"q":"cashless_impact","row":"Workers' ability to operate","ri":0,"col":"Negative","ci":3,"n":1},{"q":"cashless_impact","row":"Perception of the tax system","ri":1,"col":"Highly positive","ci":0,"n":4},{"q":"cashless_impact","row":"Perception of the tax system","ri":1,"col":"Somewhat positive","ci":1,"n":7},{"q":"cashless_impact","row":"Perception of the tax system","ri":1,"col":"Neutral","ci":2,"n":8},{"q":"cashless_impact","row":"Perception of the tax system","ri":1,"col":"Negative","ci":3,"n":2},{"q":"obstacles","row":"Limited tech access and internet","ri":0,"col":"Major","ci":0,"n":14},{"q":"obstacles","row":"Limited tech access and internet","ri":0,"col":"Moderate","ci":1,"n":3},{"q":"obstacles","row":"Limited tech access and internet","ri":0,"col":"Minor","ci":2,"n":2},{"q":"obstacles","row":"Limited tech access and internet","ri":0,"col":"Not significant","ci":3,"n":2},{"q":"obstacles","row":"Low digital literacy","ri":1,"col":"Major","ci":0,"n":12},{"q":"obstacles","row":"Low digital literacy","ri":1,"col":"Moderate","ci":1,"n":7},{"q":"obstacles","row":"Low digital literacy","ri":1,"col":"Minor","ci":2,"n":2},{"q":"obstacles","row":"Low digital literacy","ri":1,"col":"Not significant","ci":3,"n":0},{"q":"obstacles","row":"High illiteracy","ri":2,"col":"Major","ci":0,"n":11},{"q":"obstacles","row":"High illiteracy","ri":2,"col":"Moderate","ci":1,"n":8},{"q":"obstacles","row":"High illiteracy","ri":2,"col":"Minor","ci":2,"n":2},{"q":"obstacles","row":"High illiteracy","ri":2,"col":"Not significant","ci":3,"n":0}],"readiness":[{"id":1,"score":4.25,"edu":"tertiary","income":"500-1000","segment":"Ready adopters","business":"trading"},{"id":2,"score":2.75,"edu":"none","income":"above_2000","segment":"Persuadable middle","business":"services"},{"id":3,"score":0.75,"edu":"none","income":"below_500","segment":"Resistant","business":"agriculture"},{"id":4,"score":1.75,"edu":"secondary","income":"500-1000","segment":"Resistant","business":"agriculture"},{"id":5,"score":2.75,"edu":"none","income":"500-1000","segment":"Persuadable middle","business":"artisanal"},{"id":7,"score":1.25,"edu":"none","income":"below_500","segment":"Resistant","business":"services"},{"id":8,"score":1.5,"edu":"vocational","income":"500-1000","segment":"Resistant","business":"services"},{"id":9,"score":0.75,"edu":"none","income":"above_2000","segment":"Resistant","business":"agriculture"},{"id":10,"score":1.25,"edu":"none","income":"500-1000","segment":"Resistant","business":"agriculture"},{"id":11,"score":1.5,"edu":"none","income":"500-1000","segment":"Resistant","business":"services"},{"id":12,"score":3.0,"edu":"secondary","income":"above_2000","segment":"Persuadable middle","business":"trading"},{"id":13,"score":4.0,"edu":"tertiary","income":"1001-2000","segment":"Ready adopters","business":"artisanal"},{"id":14,"score":1.0,"edu":"vocational","income":"","segment":"Resistant","business":"services"},{"id":15,"score":4.25,"edu":"none","income":"500-1000","segment":"Ready adopters","business":"artisanal"},{"id":17,"score":2.75,"edu":"secondary","income":"500-1000","segment":"Persuadable middle","business":"agriculture"},{"id":18,"score":1.5,"edu":"none","income":"1001-2000","segment":"Resistant","business":"trading"},{"id":19,"score":1.25,"edu":"none","income":"above_2000","segment":"Resistant","business":"trading"},{"id":20,"score":1.0,"edu":"vocational","income":"500-1000","segment":"Resistant","business":"artisanal"},{"id":21,"score":3.0,"edu":"none","income":"above_2000","segment":"Persuadable middle","business":"artisanal"},{"id":22,"score":2.25,"edu":"none","income":"above_2000","segment":"Persuadable middle","business":"artisanal"},{"id":23,"score":3.75,"edu":"none","income":"500-1000","segment":"Ready adopters","business":"artisanal"},{"id":24,"score":1.75,"edu":"tertiary","income":"1001-2000","segment":"Resistant","business":"artisanal"},{"id":25,"score":1.75,"edu":"none","income":"above_2000","segment":"Resistant","business":"artisanal"},{"id":26,"score":4.5,"edu":"tertiary","income":"1001-2000","segment":"Ready adopters","business":"trading"},{"id":27,"score":3.0,"edu":"vocational","income":"1001-2000","segment":"Persuadable middle","business":"services"},{"id":28,"score":3.75,"edu":"none","income":"above_2000","segment":"Ready adopters","business":"services"},{"id":29,"score":2.5,"edu":"secondary","income":"1001-2000","segment":"Persuadable middle","business":"trading"},{"id":30,"score":1.25,"edu":"none","income":"1001-2000","segment":"Resistant","business":"trading"},{"id":31,"score":3.25,"edu":"secondary","income":"1001-2000","segment":"Persuadable middle","business":"services"},{"id":32,"score":3.75,"edu":"none","income":"above_2000","segment":"Ready adopters","business":"services"},{"id":33,"score":1.5,"edu":"none","income":"1001-2000","segment":"Resistant","business":"artisanal"},{"id":34,"score":3.0,"edu":"none","income":"above_2000","segment":"Persuadable middle","business":"artisanal"},{"id":35,"score":4.75,"edu":"none","income":"1001-2000","segment":"Ready adopters","business":"services"},{"id":36,"score":4.0,"edu":"tertiary","income":"1001-2000","segment":"Ready adopters","business":"services"},{"id":37,"score":2.25,"edu":"secondary","income":"500-1000","segment":"Persuadable middle","business":"trading"},{"id":38,"score":4.0,"edu":"secondary","income":"above_2000","segment":"Ready adopters","business":"trading"},{"id":39,"score":4.75,"edu":"none","income":"","segment":"Ready adopters","business":"artisanal"},{"id":40,"score":3.5,"edu":"vocational","income":"above_2000","segment":"Ready adopters","business":"artisanal"},{"id":41,"score":2.75,"edu":"none","income":"500-1000","segment":"Persuadable middle","business":"artisanal"},{"id":42,"score":1.0,"edu":"none","income":"1001-2000","segment":"Resistant","business":"agriculture"},{"id":43,"score":1.25,"edu":"none","income":"1001-2000","segment":"Resistant","business":"artisanal"},{"id":44,"score":1.75,"edu":"none","income":"above_2000","segment":"Resistant","business":"trading"},{"id":45,"score":2.75,"edu":"vocational","income":"1001-2000","segment":"Persuadable middle","business":"artisanal"},{"id":46,"score":2.25,"edu":"none","income":"above_2000","segment":"Persuadable middle","business":"services"},{"id":47,"score":1.5,"edu":"vocational","income":"1001-2000","segment":"Resistant","business":"services"},{"id":48,"score":3.25,"edu":"vocational","income":"above_2000","segment":"Persuadable middle","business":"trading"},{"id":49,"score":3.75,"edu":"secondary","income":"1001-2000","segment":"Ready adopters","business":"trading"},{"id":50,"score":3.0,"edu":"vocational","income":"1001-2000","segment":"Persuadable middle","business":"artisanal"},{"id":51,"score":3.25,"edu":"vocational","income":"above_2000","segment":"Persuadable middle","business":"trading"},{"id":52,"score":3.25,"edu":"none","income":"above_2000","segment":"Persuadable middle","business":"trading"},{"id":53,"score":1.75,"edu":"vocational","income":"above_2000","segment":"Resistant","business":"artisanal"}],"reconcile":[{"label":"No formal education","paper":57.0,"coded":50.9,"gap":-6.1},{"label":"Secondary education","paper":34.0,"coded":17.0,"gap":-17.0},{"label":"Tertiary education","paper":9.0,"coded":11.3,"gap":2.3},{"label":"Vocational training","paper":null,"coded":20.8,"gap":null},{"label":"Use mobile money","paper":98.0,"coded":98.1,"gap":0.1},{"label":"Pay utility bills digitally","paper":49.0,"coded":48.1,"gap":-0.9},{"label":"Use social media for business","paper":19.0,"coded":19.2,"gap":0.2},{"label":"Use digital services daily","paper":42.0,"coded":41.5,"gap":-0.5},{"label":"Data helpful to GRA (agree + strongly agree)","paper":56.0,"coded":53.8,"gap":-2.2},{"label":"Privacy concern","paper":55.0,"coded":59.6,"gap":4.6},{"label":"Data security concern","paper":45.0,"coded":44.2,"gap":-0.8},{"label":"Misuse concern","paper":51.0,"coded":50.0,"gap":-1.0},{"label":"Income below GH₵500","paper":4.0,"coded":3.9,"gap":-0.1},{"label":"Income GH₵500–1,000","paper":27.0,"coded":25.5,"gap":-1.5},{"label":"Income GH₵1,001–2,000","paper":33.0,"coded":33.3,"gap":0.3},{"label":"Income above GH₵2,000","paper":35.0,"coded":37.3,"gap":2.3},{"label":"Believe they should pay tax","paper":83.0,"coded":84.9,"gap":1.9},{"label":"Barrier: distrust of government","paper":74.0,"coded":73.6,"gap":-0.4},{"label":"Barrier: fear of audit","paper":49.0,"coded":50.9,"gap":1.9},{"label":"Barrier: taxes too high","paper":58.0,"coded":58.5,"gap":0.5},{"label":"Barrier: don't know how to pay","paper":30.0,"coded":28.3,"gap":-1.7},{"label":"Barrier: won't make a difference","paper":75.0,"coded":75.5,"gap":0.5},{"label":"Heard of AI / big data","paper":36.0,"coded":36.5,"gap":0.5},{"label":"Not sure if heard of AI","paper":38.0,"coded":40.4,"gap":2.4},{"label":"Never heard of AI","paper":23.0,"coded":23.1,"gap":0.1},{"label":"AI can improve collection (agree + strongly agree)","paper":21.0,"coded":21.6,"gap":0.6},{"label":"Need training","paper":55.0,"coded":56.9,"gap":1.9},{"label":"Need affordable devices","paper":66.0,"coded":68.6,"gap":2.6},{"label":"Need reliable internet","paper":60.0,"coded":62.7,"gap":2.7},{"label":"Need clear guidelines","paper":68.0,"coded":70.6,"gap":2.6}],"segments":[{"segment":"Ready adopters","n":13,"pct":25.5,"mean":4.08,"sec_plus":46.2,"above_1000":69.2},{"segment":"Persuadable middle","n":18,"pct":35.3,"mean":2.83,"sec_plus":27.8,"above_1000":77.8},{"segment":"Resistant","n":20,"pct":39.2,"mean":1.35,"sec_plus":10.0,"above_1000":60.0}],"stats":[{"metric":"n_informal","value":53,"label":"Informal-sector respondents","display":"53"},{"metric":"n_professional","value":21,"label":"Professional respondents","display":"21"},{"metric":"n_mtn","value":1,"label":"Telecom operator responses (MTN Ghana)","display":"1"},{"metric":"pos_if_heard","value":55.6,"label":"Positive about AI, among those who have heard of it (%)","display":"55.6"},{"metric":"pos_if_not","value":3.0,"label":"Positive about AI, among the rest (%)","display":"3"},{"metric":"pos_heard_k","value":10,"label":"","display":"10"},{"metric":"pos_heard_n","value":18,"label":"","display":"18"},{"metric":"pos_not_k","value":1,"label":"","display":"1"},{"metric":"pos_not_n","value":33,"label":"","display":"33"},{"metric":"fisher_heard_p","value":0.0,"label":"Fisher exact p, awareness × positive view","display":"< 0.001"},{"metric":"heard_if_sec_plus","value":71.4,"label":"Heard of AI: secondary or tertiary (%)","display":"71.4"},{"metric":"heard_if_below","value":23.7,"label":"Heard of AI: none or vocational (%)","display":"23.7"},{"metric":"fisher_edu_p","value":0.0028,"label":"Fisher exact p, education × awareness","display":"0.003"},{"metric":"rho_edu_heard","value":0.4,"label":"Spearman ρ, education × heard of AI","display":"+0.40"},{"metric":"p_edu_heard","value":0.0035,"label":"","display":"0.004"},{"metric":"rho_edu_view","value":0.46,"label":"Spearman ρ, education × AI view","display":"+0.46"},{"metric":"p_edu_view","value":0.0006,"label":"","display":"< 0.001"},{"metric":"rho_inc_view","value":-0.07,"label":"Spearman ρ, income × AI view","display":"-0.07"},{"metric":"p_inc_view","value":0.6542,"label":"","display":"0.654"},{"metric":"rho_data_view","value":0.46,"label":"Spearman ρ, data-helpful × AI view","display":"+0.46"},{"metric":"p_data_view","value":0.0006,"label":"","display":"< 0.001"},{"metric":"kw_H","value":21.76,"label":"Kruskal–Wallis H, AI view by awareness","display":"21.76"},{"metric":"kw_p","value":0.0,"label":"","display":"< 0.001"},{"metric":"paradox_k","value":34,"label":"Say they should pay tax AND doubt it makes a difference","display":"34"},{"metric":"paradox_n","value":45,"label":"Say they should pay tax","display":"45"},{"metric":"benefit_blind","value":22,"label":"Cannot name any benefit of paying tax","display":"22"},{"metric":"comments_n","value":51,"label":"Written comments on AI","display":"51"},{"metric":"data_helpful_pos","value":53.8,"label":"Agree data would help GRA (%)","display":"53.8"},{"metric":"ai_view_pos","value":21.6,"label":"Agree AI can make collection easier and fairer (%)","display":"21.6"},{"metric":"momo_open","value":79.2,"label":"Would accept MoMo payments, with or without concerns (%)","display":"79.2"},{"metric":"paradox_pct","value":75.6,"label":"Of those who say they should pay, share who doubt it makes a difference (%)","display":"75.6"},{"metric":"benefit_blind_pct","value":42.3,"label":"Cannot name any benefit of paying tax (%)","display":"42.3"},{"metric":"segment_ready","value":25.5,"label":"Ready adopters (%)","display":"25.5"},{"metric":"segment_middle","value":35.3,"label":"Persuadable middle (%)","display":"35.3"},{"metric":"segment_resistant","value":39.2,"label":"Resistant (%)","display":"39.2"},{"metric":"mean_heard","value":3.67,"label":"Mean AI view (1–5): Heard of AI","display":"3.67"},{"metric":"nview_heard","value":18,"label":"","display":"18"},{"metric":"mean_unsure","value":2.33,"label":"Mean AI view (1–5): Not sure","display":"2.33"},{"metric":"nview_unsure","value":21,"label":"","display":"21"},{"metric":"mean_never","value":1.67,"label":"Mean AI view (1–5): Never heard","display":"1.67"},{"metric":"nview_never","value":12,"label":"","display":"12"}],"themes":[{"theme":"AI as a tool for cheating or manipulation","n":11,"quote":"The whitemen developed AI and big data to dupe and steal from people"},{"theme":"Knowledge gap: \"I don't know enough\"","n":9,"quote":"I don't know much about those tools (i.e. AI and big data)"},{"theme":"Harmful or unsafe for people","n":8,"quote":"The use of this so called AI and big data will cause more harm than good"},{"theme":"Positive: efficiency, fairness, convenience","n":6,"quote":"AI and big data will make my tax collection and payment easier"},{"theme":"Futile while institutions stay corrupt","n":6,"quote":"The use of AI and big data in tax collection will yield no positive result"},{"theme":"Prefer manual or human collection","n":6,"quote":"Tax collecting should be cash based to ensure its effectiveness"},{"theme":"Conditional support","n":5,"quote":"Can't explain; but I believe AI and big data might have some challenges"}],"words":[{"word":"use","n":8},{"word":"know","n":5},{"word":"system","n":5},{"word":"make","n":4},{"word":"much","n":3},{"word":"systems","n":3},{"word":"humans","n":3},{"word":"cheat","n":3},{"word":"efficient","n":3},{"word":"used","n":3},{"word":"going","n":3},{"word":"rather","n":3},{"word":"means","n":3},{"word":"explain","n":2},{"word":"believe","n":2},{"word":"good","n":2},{"word":"bring","n":2},{"word":"ensure","n":2},{"word":"manual","n":2},{"word":"trust","n":2},{"word":"institutions","n":2},{"word":"government","n":2},{"word":"world","n":2},{"word":"things","n":2},{"word":"future","n":2},{"word":"collected","n":2},{"word":"change","n":2},{"word":"direct","n":2},{"word":"best","n":2},{"word":"understand","n":2},{"word":"corrupt","n":2},{"word":"cheating","n":2},{"word":"support","n":2},{"word":"difference","n":2},{"word":"challenges","n":1},{"word":"tools","n":1},{"word":"called","n":1},{"word":"cause","n":1},{"word":"harm","n":1},{"word":"whitemen","n":1},{"word":"developed","n":1},{"word":"dupe","n":1},{"word":"steal","n":1},{"word":"problems","n":1},{"word":"cash","n":1},{"word":"based","n":1},{"word":"effectiveness","n":1},{"word":"dangerous","n":1},{"word":"sure","n":1},{"word":"invented","n":1},{"word":"bad","n":1},{"word":"fairness","n":1},{"word":"manipulated","n":1},{"word":"payment","n":1},{"word":"easier","n":1},{"word":"anything","n":1},{"word":"safe","n":1},{"word":"human","n":1},{"word":"indept","n":1},{"word":"knowledge","n":1},{"word":"need","n":1},{"word":"assist","n":1},{"word":"lead","n":1},{"word":"dire","n":1},{"word":"consequences","n":1},{"word":"artificial","n":1},{"word":"manipulation","n":1},{"word":"affect","n":1},{"word":"smart","n":1},{"word":"ways","n":1},{"word":"personal","n":1},{"word":"information","n":1},{"word":"later","n":1},{"word":"directly","n":1},{"word":"country","n":1},{"word":"yield","n":1},{"word":"positive","n":1},{"word":"result","n":1},{"word":"collectors","n":1},{"word":"concepts","n":1}]};
+  const drawers = {}, mounted = new WeakMap(); let booted = false;
+  const runOne = (name) => document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+    const d = drawers[name];
+    try {
+      if (typeof d === 'function') d(el);
+      else { if (!mounted.has(el)) mounted.set(el, d.mount ? d.mount(el) || {} : {}); d.update(el, mounted.get(el)); }
+    } catch (e) { console.error('draw ' + name, e); } });
+  const runAll = () => Object.keys(drawers).forEach(runOne);
+  return {
+    data: (id) => id in DATA ? { status: 'ok', data: DATA[id], columns: Object.keys((DATA[id] && DATA[id][0]) || {}), refreshing: false, truncated: false }
+                             : { status: 'missing', data: [], message: 'No data named ' + id },
+    draw: (name, fn) => { if (fn) { drawers[name] = fn; if (booted) runOne(name); } else if (drawers[name]) runOne(name); },
+    colors: ['#54BEBE', '#C80064', '#D2980D', '#5E569B'],
+    setLink: (id) => { try { history.replaceState(null, '', '#' + id); } catch (_) {} },
+    _boot: () => { booted = true; runAll(); },
+    _runAll: runAll,
+  };
+})();
+</script>
+</head><body>
+<div id="dash-root">
+
+<style>
+#dash-root { --dash-gutter: clamp(16px, 3vw, 40px); }
+.g {
+  /* series from the GeeksforGeeks "Pink Foam" (teal, magenta) and "Orange to Purple" (violet, amber) palettes; slate-indigo band */
+  --g-c0: #54BEBE; --g-c1: #C80064; --g-c2: #D2980D; --g-c3: #5E569B;
+  --g-band: #363445; --g-band-fg: #F7F5FC; --g-band-muted: #C9C5DC; --g-gold: #FFB400;
+  --g-copper: #54BEBE; --g-ochre: #FFB400; --g-cream: #C80064;
+  --g-accent: #5E569B; --g-head: #363445; --g-tab-on: #363445; --g-tab-on-fg: #F7F5FC;
+  --g-sign-bg: #FFB400; --g-sign-fg: #24222F;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .g { --g-c0: #76C8C8; --g-c1: #D7658B; --g-c2: #FFB400; --g-c3: #9080FF;
+    --g-band: #24222F; --g-accent: #9080FF; --g-head: #E6E3F5; --g-tab-on: #48446E; }
+}
+:root[data-theme="dark"] .g { --g-c0: #76C8C8; --g-c1: #D7658B; --g-c2: #FFB400; --g-c3: #9080FF;
+  --g-band: #24222F; --g-accent: #9080FF; --g-head: #E6E3F5; --g-tab-on: #48446E; }
+.g { font-family: var(--font-anthropic-sans); color: var(--color-fg); max-width: 1180px; margin-inline: auto; display: grid; gap: var(--cds-gap-lg); }
+.g-head { display: grid; gap: var(--cds-gap-sm); background: var(--g-band); color: var(--g-band-fg); border-radius: var(--cds-radius); padding: clamp(18px, 3vw, 36px); }
+.g-stripe { height: 14px; display: block; }
+.g-eyebrow { font-size: var(--cds-font-size-caption); letter-spacing: .08em; text-transform: uppercase; color: var(--color-fg-muted); }
+.g-head .g-eyebrow { color: var(--g-gold); }
+.g-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.12; margin: 0; text-wrap: balance; }
+.g-lede { font-size: var(--cds-font-size-heading); line-height: 1.5; max-width: 68ch; margin: 0; color: var(--g-band-fg); }
+.g-by { font-size: var(--cds-font-size-caption); color: var(--g-band-muted); margin: 0; }
+.g-sign { justify-self: start; display: grid; gap: 2px; max-width: 100%; margin-top: var(--cds-gap-xs); padding: 10px 18px; border-radius: var(--cds-radius); background: var(--g-sign-bg); color: var(--g-sign-fg); box-shadow: 0 2px 0 rgba(0, 0, 0, .18); }
+.g-sign-role { font-size: var(--cds-font-size-caption); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.g-sign-name { font-family: var(--font-anthropic-serif); font-size: clamp(1.2rem, 2.2vw, 1.5rem); line-height: 1.2; }
+.g-sign-paper { font-size: var(--cds-font-size-caption); font-style: italic; line-height: 1.4; }
+
+.g .g-num, .g b.g-num { font-weight: 600; font-variant-numeric: tabular-nums; }
+.g-tabs { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); border-bottom: 1px solid var(--color-border-line); padding-bottom: var(--cds-pad-xs); position: sticky; top: env(safe-area-inset-top, 0px); background: var(--color-bg); z-index: 3; }
+.g-tab { font: inherit; font-size: var(--cds-font-size-body); background: none; border: 1px solid transparent; border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); color: var(--color-fg-muted); cursor: pointer; }
+.g-tab:hover { color: var(--color-fg); border-color: var(--color-border-line); }
+.g-tab[aria-selected="true"] { color: var(--g-tab-on-fg); background: var(--g-tab-on); border-color: var(--g-tab-on); font-weight: 600; }
+.g-tab:focus-visible, .g input:focus-visible, .g select:focus-visible { outline: 2px solid var(--cds-chart-reference); outline-offset: 2px; }
+.g-page { display: grid; gap: var(--cds-gap-lg); }
+.g-h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; color: var(--g-head); }
+.g-sec { display: grid; gap: var(--cds-gap-md); }
+.g-sec > p { margin: 0; max-width: 72ch; line-height: 1.55; color: var(--color-fg-muted); }
+.g-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.g-grid.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); }
+.g-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); align-content: start; min-width: 0; }
+.g-card h3 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+.g-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; line-height: 1.45; }
+.g-chart { position: relative; min-height: 120px; min-width: 0; }
+.g-chart svg { display: block; overflow: visible; }
+.g-chart text { font-family: var(--font-anthropic-sans); }
+.g-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); max-width: 260px; line-height: 1.4; }
+.g-tip-h { color: var(--cds-text-secondary); }
+.g-kpis { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.g-kpi { border-top: 3px solid var(--g-accent); padding-top: var(--cds-pad-sm); display: grid; gap: var(--cds-gap-xs); align-content: start; }
+.g-kpi .g-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1; font-variant-numeric: tabular-nums; color: var(--g-head); }
+.g-kpi .g-big small { font-size: .5em; margin-left: 2px; }
+.g-kpi p { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.4; }
+.g-find { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); counter-reset: f; }
+.g-find article { display: grid; gap: var(--cds-gap-xs); align-content: start; padding: var(--cds-pad-md); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); }
+.g-find h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: 600; }
+.g-find p { margin: 0; font-size: var(--cds-font-size-body); line-height: 1.5; color: var(--color-fg-muted); }
+.g-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--cds-gap-md); }
+.g-pair div { display: grid; gap: 2px; }
+.g-pair .g-big { font-family: var(--font-anthropic-serif); font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.g-pair p { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.g-quote { margin: 0; padding-left: var(--cds-pad-md); border-left: 2px solid var(--color-border-line); font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-heading); line-height: 1.45; }
+.g-tablewrap { overflow: auto; max-height: 34rem; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+.g table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
+.g th, .g td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.g thead th { position: sticky; top: 0; background: var(--color-panel); font-weight: 600; z-index: 1; }
+.g td.g-c { min-width: 16rem; }
+.g-ctrl { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+.g-ctrl input, .g-ctrl select { font: inherit; font-size: var(--cds-font-size-body); padding: var(--cds-pad-xs) var(--cds-pad-sm); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); min-width: 0; }
+.g-ctrl input { flex: 1 1 14rem; }
+.g-cloud { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 14px; min-height: 200px; line-height: 1.15; padding-block: var(--cds-pad-sm); }
+.g-cloud span { font-family: var(--font-anthropic-serif); cursor: default; }
+.g-cloud span:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.g-list { margin: 0; padding-left: 1.1rem; display: grid; gap: var(--cds-gap-xs); line-height: 1.5; }
+.g-mtn { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.g-mtn section { display: grid; gap: var(--cds-gap-sm); align-content: start; }
+.g-mtn h4 { margin: 0; font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .08em; color: var(--color-fg-muted); }
+.g-mtn dl { margin: 0; display: grid; gap: var(--cds-gap-sm); }
+.g-mtn dt { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.g-mtn dd { margin: 0; font-size: var(--cds-font-size-body); }
+.g-phase { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.g-phase article { border-top: 3px solid var(--g-c2); padding-top: var(--cds-pad-sm); display: grid; gap: var(--cds-gap-xs); align-content: start; }
+.g-phase h3 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+.g-phase .g-when { font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .08em; color: var(--color-fg-muted); }
+.g-phase ul { margin: 0; padding-left: 1.1rem; display: grid; gap: var(--cds-gap-xs); line-height: 1.5; font-size: var(--cds-font-size-body); }
+.g-foot { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); display: grid; gap: var(--cds-gap-xs); }
+.g-foot p { margin: 0; }
+[data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+[data-dash-source-state=empty] { color: transparent; }
+.g-fail { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: inherit; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.g-fail::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); }
+@media (prefers-reduced-motion: no-preference) {
+  .g-chart .g-grow { animation: g-grow var(--cds-dur-slow) var(--cds-ease-out) both; transform-origin: left center; transform-box: fill-box; }
+  @keyframes g-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+</style>
+
+<div class="g">
+  <header class="g-head" id="top">
+    <svg class="g-stripe" data-draw="stripe" width="100%" height="14" aria-hidden="true"></svg>
+    <span class="g-eyebrow">Sub-Saharan Africa · Informal-sector tax reform · Ghana case study, 2024–25</span>
+    <h1 class="g-title">Can AI tax Africa's informal sector? In the Ghana case, workers already pay digitally but do not yet trust AI.</h1>
+    <p class="g-lede">The study asks how AI and big data can widen the tax base across Sub-Saharan Africa, with Ghana as the case study and Kenya and South Africa as comparators. Across <b class="g-num" data-draw="v" data-source="stats" data-field="display" data-where="metric=n_informal">—</b> Ghanaian informal-sector workers, <b class="g-num" data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=services&amp;key=a">—</b>% use mobile money, yet only <b class="g-num" data-draw="v" data-source="stats" data-field="display" data-where="metric=ai_view_pos">—</b>% believe AI and big data would make tax collection easier and fairer. The barrier is trust and knowledge rather than infrastructure: among workers who have heard of AI, <b class="g-num" data-draw="v" data-source="stats" data-field="display" data-where="metric=pos_if_heard">—</b>% view it positively, against <b class="g-num" data-draw="v" data-source="stats" data-field="display" data-where="metric=pos_if_not">—</b>% of everyone else.</p>
+    <div class="g-sign">
+      <span class="g-sign-role">Analysis and design by</span>
+      <span class="g-sign-name">Osman Zakaria, PMP</span>
+      <span class="g-sign-paper">Companion to “Leveraging Artificial Intelligence and Big Data for African Tax Reform” (GCA paper)</span>
+    </div>
+  </header>
+
+  <nav class="g-tabs" role="tablist" aria-label="Dashboard pages">
+    <button class="g-tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button class="g-tab" role="tab" data-tab="workers" aria-selected="false">Informal workers</button>
+    <button class="g-tab" role="tab" data-tab="drivers" aria-selected="false">What drives acceptance</button>
+    <button class="g-tab" role="tab" data-tab="voices" aria-selected="false">Workers' voices</button>
+    <button class="g-tab" role="tab" data-tab="experts" aria-selected="false">Professionals</button>
+    <button class="g-tab" role="tab" data-tab="mtn" aria-selected="false">MTN Ghana</button>
+    <button class="g-tab" role="tab" data-tab="roadmap" aria-selected="false">Policy roadmap</button>
+    <button class="g-tab" role="tab" data-tab="method" aria-selected="false">Method &amp; data check</button>
+    <button class="g-tab" role="tab" data-tab="films" aria-selected="false">Story films</button>
+  </nav>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section class="g-page" id="overview" role="tabpanel">
+    <div class="g-kpis">
+      <div class="g-kpi"><span class="g-big"><span data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=services&amp;key=a">—</span><small>%</small></span><p>use mobile money (n = <span data-draw="v" data-source="informal_freq" data-field="base" data-where="q=services&amp;key=a">—</span>)</p></div>
+      <div class="g-kpi"><span class="g-big"><span data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=should_pay&amp;key=yes">—</span><small>%</small></span><p>say they should pay tax on their income</p></div>
+      <div class="g-kpi"><span class="g-big"><span data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=barriers&amp;key=e">—</span><small>%</small></span><p>don't think paying tax will make a difference</p></div>
+      <div class="g-kpi"><span class="g-big"><span data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=heard_ai&amp;key=yes">—</span><small>%</small></span><p>have heard of AI or big data</p></div>
+      <div class="g-kpi"><span class="g-big"><span data-draw="v" data-source="stats" data-field="display" data-where="metric=ai_view_pos">—</span><small>%</small></span><p>think AI can make collection easier and fairer</p></div>
+      <div class="g-kpi"><span class="g-big"><span data-draw="v" data-source="prof_freq" data-field="n" data-where="q=ai_feasibility&amp;label=Not feasible at present">—</span><small> of <span data-draw="v" data-source="stats" data-field="display" data-where="metric=n_professional">—</span></small></span><p>professionals call an AI tax system “not feasible”</p></div>
+    </div>
+
+    <div class="g-sec">
+      <h2 class="g-h2">Five findings the data supports</h2>
+      <div class="g-find">
+        <article>
+          <h3>The payment rails exist</h3>
+          <p><b class="g-num" data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=services&amp;key=a">—</b>% use mobile money and <b class="g-num" data-draw="v" data-source="stats" data-field="display" data-where="metric=momo_open">—</b>% would accept MoMo for their work. Only <b class="g-num" data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=momo&amp;key=prefer_cash">—</b>% insist on cash. Devices and data costs, not willingness, are the hardware gap: <b class="g-num" data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=support&amp;key=b">—</b>% ask for affordable phones.</p>
+        </article>
+        <article>
+          <h3>Willing in principle, doubtful in practice</h3>
+          <p>Of the <b class="g-num" data-draw="v" data-source="stats" data-field="display" data-where="metric=paradox_n">—</b> who say they should pay tax, <b class="g-num" data-draw="v" data-source="stats" data-field="display" data-where="metric=paradox_k">—</b> also say paying won't make a difference, and <b class="g-num" data-draw="v" data-source="stats" data-field="display" data-where="metric=benefit_blind">—</b> workers cannot name a single benefit of taxes. Compliance is a visibility problem.</p>
+        </article>
+        <article>
+          <h3>Awareness, not income, predicts acceptance</h3>
+          <p>Education tracks AI awareness (Spearman ρ <b class="g-num" data-draw="v" data-source="stats" data-field="display" data-where="metric=rho_edu_heard">—</b>), and awareness tracks a positive view. Income does not (ρ <b class="g-num" data-draw="v" data-source="stats" data-field="display" data-where="metric=rho_inc_view">—</b>, p = <b class="g-num" data-draw="v" data-source="stats" data-field="display" data-where="metric=p_inc_view">—</b>). Training will move opinion more than targeting by earnings will.</p>
+        </article>
+        <article>
+          <h3>Distrust is the binding constraint</h3>
+          <p><b class="g-num" data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=barriers&amp;key=c">—</b>% cite distrust of government as a reason they don't pay. The most common written reaction to AI (<b class="g-num" data-draw="v" data-source="themes" data-field="n" data-where="theme=AI as a tool for cheating or manipulation">—</b> of <span data-draw="v" data-source="stats" data-field="display" data-where="metric=comments_n">—</span> comments) is that it would be used to cheat people.</p>
+        </article>
+        <article>
+          <h3>Experts and workers agree on transparency</h3>
+          <p>Professionals pick transparency in tax use as the strongest compliance lever (<b class="g-num" data-draw="v" data-source="prof_freq" data-field="n" data-where="q=encourage&amp;label=Transparency in how taxes are used">—</b> of <span data-draw="v" data-source="stats" data-field="display" data-where="metric=n_professional">—</span>); only <b class="g-num" data-draw="v" data-source="prof_freq" data-field="n" data-where="q=encourage&amp;label=Lower tax rates">—</b> picks lower rates, although <b class="g-num" data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=barriers&amp;key=d">—</b>% of workers say taxes are too high.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="g-grid wide">
+      <div class="g-card" id="gap-card">
+        <h3>The awareness gap: who sees AI as helpful</h3>
+        <p class="g-note">Share agreeing that AI and big data can make tax collection easier and fairer, by whether the worker has heard of AI. Fisher exact p <span data-draw="v" data-source="stats" data-field="display" data-where="metric=fisher_heard_p">—</span>.</p>
+        <div class="g-pair">
+          <div><span class="g-big"><span data-draw="v" data-source="stats" data-field="display" data-where="metric=pos_if_heard">—</span>%</span><p>have heard of AI (<span data-draw="v" data-source="stats" data-field="display" data-where="metric=pos_heard_k">—</span> of <span data-draw="v" data-source="stats" data-field="display" data-where="metric=pos_heard_n">—</span>)</p></div>
+          <div><span class="g-big"><span data-draw="v" data-source="stats" data-field="display" data-where="metric=pos_if_not">—</span>%</span><p>unsure or never heard (<span data-draw="v" data-source="stats" data-field="display" data-where="metric=pos_not_k">—</span> of <span data-draw="v" data-source="stats" data-field="display" data-where="metric=pos_not_n">—</span>)</p></div>
+        </div>
+        <div class="g-chart" data-draw="stack" data-source="crosstab" data-q="heard_x_view" data-key="table" data-scale="likert" aria-label="AI view by awareness"></div>
+      </div>
+      <div class="g-card" id="segments-card">
+        <h3>Three readiness segments</h3>
+        <p class="g-note">Each dot is one worker with complete answers, scored 0–5 on digital use, MoMo comfort, data sharing, AI awareness and AI view. Hover a dot for the worker's profile.</p>
+        <div class="g-chart" data-draw="strip" data-source="readiness" style="min-height:260px" aria-label="Readiness scores by education"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORKERS ================= -->
+  <section class="g-page" id="workers" role="tabpanel" hidden>
+    <div class="g-sec">
+      <h2 class="g-h2">Who answered</h2>
+      <p><span data-draw="v" data-source="stats" data-field="display" data-where="metric=n_informal">—</span> artisans, traders, drivers, farmers and service workers in Ghana, coded one by one from the scanned paper questionnaires. Whiskers show 95% Wilson intervals: at this sample size the uncertainty around most shares is wide.</p>
+      <div class="g-grid">
+        <div class="g-card"><h3>Education</h3><p class="g-note">Highest level reached.</p><div class="g-chart" data-draw="hbar" data-source="informal_freq" data-q="education" data-ci="1"></div></div>
+        <div class="g-card"><h3>Monthly income</h3><p class="g-note">Ghana cedis (GH₵).</p><div class="g-chart" data-draw="hbar" data-source="informal_freq" data-q="income" data-ci="1"></div></div>
+        <div class="g-card"><h3>Type of work</h3><p class="g-note">As described on the form.</p><div class="g-chart" data-draw="hbar" data-source="informal_freq" data-q="business" data-ci="1"></div></div>
+      </div>
+    </div>
+    <div class="g-sec">
+      <h2 class="g-h2">Digital habits and data attitudes</h2>
+      <div class="g-grid">
+        <div class="g-card"><h3>Digital services used</h3><p class="g-note">Select all that apply.</p><div class="g-chart" data-draw="hbar" data-source="informal_freq" data-q="services" data-ci="1"></div></div>
+        <div class="g-card"><h3>How often</h3><p class="g-note">Frequency of using those services.</p><div class="g-chart" data-draw="hbar" data-source="informal_freq" data-q="frequency" data-ci="1"></div></div>
+        <div class="g-card"><h3>Concerns about tax use of their data</h3><p class="g-note">Select all that apply.</p><div class="g-chart" data-draw="hbar" data-source="informal_freq" data-q="concerns" data-ci="1"></div></div>
+        <div class="g-card"><h3>Willing to share data with GRA?</h3><p class="g-note">Utility, market and social-media data.</p><div class="g-chart" data-draw="hbar" data-source="informal_freq" data-q="share_data" data-ci="1"></div></div>
+        <div class="g-card"><h3>Comfortable being paid by MoMo?</h3><p class="g-note">For their own work.</p><div class="g-chart" data-draw="hbar" data-source="informal_freq" data-q="momo" data-ci="1"></div></div>
+        <div class="g-card"><h3>Why some prefer cash</h3><p class="g-note">Asked of workers who hesitate; <span data-draw="v" data-source="informal_freq" data-field="base" data-where="q=cash_reasons&amp;key=a">—</span> answered.</p><div class="g-chart" data-draw="hbar" data-source="informal_freq" data-q="cash_reasons" data-ci="1"></div></div>
+      </div>
+      <div class="g-card" id="services-frequency">
+        <h3>How often each service's users go digital</h3>
+        <p class="g-note">Each row is the workers who use that service, split by how often they use digital services. Darker cells hold a larger share of the row.</p>
+        <div class="g-chart" data-draw="heat" data-source="crosstab" data-q="services_x_frequency"></div>
+      </div>
+      <div class="g-card">
+        <h3>Two attitude questions, side by side</h3>
+        <p class="g-note">Agreement left of centre is negative, right is positive; neutral straddles the line. Data from MoMo and markets is welcomed far more readily than AI itself.</p>
+        <div class="g-chart" data-draw="likert" data-source="informal_freq" data-qs="data_helpful,ai_view" data-labels="Mobile-money and market data would help GRA|AI and big data can make collection easier and fairer"></div>
+      </div>
+    </div>
+    <div class="g-sec">
+      <h2 class="g-h2">Tax attitudes and what would help</h2>
+      <div class="g-grid">
+        <div class="g-card"><h3>Should you pay tax on your income?</h3><p class="g-note">One answer.</p><div class="g-chart" data-draw="hbar" data-source="informal_freq" data-q="should_pay" data-ci="1"></div></div>
+        <div class="g-card"><h3>Why you don't pay now</h3><p class="g-note">Select all that apply.</p><div class="g-chart" data-draw="hbar" data-source="informal_freq" data-q="barriers" data-ci="1"></div></div>
+        <div class="g-card"><h3>Benefits of paying tax</h3><p class="g-note">Workers tick all or nothing: most picked all four benefits or “don't know”.</p><div class="g-chart" data-draw="hbar" data-source="informal_freq" data-q="benefits" data-ci="1"></div></div>
+        <div class="g-card"><h3>Heard of AI or big data?</h3><p class="g-note">One answer.</p><div class="g-chart" data-draw="hbar" data-source="informal_freq" data-q="heard_ai" data-ci="1"></div></div>
+        <div class="g-card" id="taxes-vs-ai"><h3>Understanding taxes vs AI awareness</h3><p class="g-note">“Should you pay tax on your income?” beside “Have you heard of AI or big data?”: most accept the tax duty, few know the technology.</p><div class="g-chart" data-draw="pair" data-source="informal_freq" style="min-height:230px"></div></div>
+        <div class="g-card"><h3>Support needed to adopt digital tax</h3><p class="g-note">Select all that apply. “Other” answers all asked to keep collection manual.</p><div class="g-chart" data-draw="hbar" data-source="informal_freq" data-q="support" data-ci="1"></div></div>
+        <div class="g-card">
+          <h3>The willing-but-doubtful majority</h3>
+          <p class="g-note">Each square is one worker. Dark: says they should pay tax yet doubts it makes a difference. Mid: should pay, no such doubt. Light: no or not sure.</p>
+          <div class="g-chart" data-draw="waffle" data-source="stats" style="min-height:140px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DRIVERS ================= -->
+  <section class="g-page" id="drivers" role="tabpanel" hidden>
+    <div class="g-sec">
+      <h2 class="g-h2">What separates acceptance from rejection</h2>
+      <p>Cross-tabulations of the coded responses. Cells show the share of each row; darker means a larger share. With about fifty answers per table, read the direction rather than the exact percentage.</p>
+      <div class="g-grid wide">
+        <div class="g-card"><h3>Education → AI awareness</h3><p class="g-note"><span data-draw="v" data-source="stats" data-field="display" data-where="metric=heard_if_sec_plus">—</span>% of secondary or tertiary graduates have heard of AI against <span data-draw="v" data-source="stats" data-field="display" data-where="metric=heard_if_below">—</span>% of those with vocational or no formal schooling (Fisher p = <span data-draw="v" data-source="stats" data-field="display" data-where="metric=fisher_edu_p">—</span>).</p><div class="g-chart" data-draw="heat" data-source="crosstab" data-q="edu_x_heard"></div></div>
+        <div class="g-card"><h3>Awareness → view of AI</h3><p class="g-note">Mean view on a 1–5 scale: <span data-draw="v" data-source="stats" data-field="display" data-where="metric=mean_heard">—</span> if heard, <span data-draw="v" data-source="stats" data-field="display" data-where="metric=mean_unsure">—</span> if unsure, <span data-draw="v" data-source="stats" data-field="display" data-where="metric=mean_never">—</span> if never heard (Kruskal–Wallis H = <span data-draw="v" data-source="stats" data-field="display" data-where="metric=kw_H">—</span>, p <span data-draw="v" data-source="stats" data-field="display" data-where="metric=kw_p">—</span>).</p><div class="g-chart" data-draw="heat" data-source="crosstab" data-q="heard_x_view"></div></div>
+        <div class="g-card"><h3>Education → view of AI</h3><p class="g-note">Spearman ρ = <span data-draw="v" data-source="stats" data-field="display" data-where="metric=rho_edu_view">—</span>, p = <span data-draw="v" data-source="stats" data-field="display" data-where="metric=p_edu_view">—</span>. Every strongly positive answer came from someone with secondary schooling or more, or vocational training.</p><div class="g-chart" data-draw="heat" data-source="crosstab" data-q="edu_x_view"></div></div>
+        <div class="g-card"><h3>Income → mobile-money comfort</h3><p class="g-note">No clear gradient: cash preference appears in every income band, so income alone is a poor proxy for digital readiness (income × AI view: ρ = <span data-draw="v" data-source="stats" data-field="display" data-where="metric=rho_inc_view">—</span>).</p><div class="g-chart" data-draw="heat" data-source="crosstab" data-q="income_x_momo"></div></div>
+      </div>
+    </div>
+    <div class="g-sec">
+      <h2 class="g-h2">Readiness segments</h2>
+      <p>A transparent five-part score (0–5): weekly or daily digital use, comfort with MoMo payment, willingness to share data, awareness of AI, and view of AI. Cut-offs at 2.25 and 3.5 split the sample into three groups that call for different policy.</p>
+      <div class="g-grid">
+        <div class="g-card"><h3>Ready adopters · <span data-draw="v" data-source="stats" data-field="display" data-where="metric=segment_ready">—</span>%</h3><p class="g-note">Aware, digitally active and open to data use. Pilot candidates for e-invoicing and MoMo-based filing.</p></div>
+        <div class="g-card"><h3>Persuadable middle · <span data-draw="v" data-source="stats" data-field="display" data-where="metric=segment_middle">—</span>%</h3><p class="g-note">Use MoMo but are unsure about AI. Training and visible benefits are most likely to move this group.</p></div>
+        <div class="g-card"><h3>Resistant · <span data-draw="v" data-source="stats" data-field="display" data-where="metric=segment_resistant">—</span>%</h3><p class="g-note">Distrust digital tax and AI outright. Keep an assisted, cash-compatible channel for this group.</p></div>
+      </div>
+      <div class="g-card"><h3>Profile of each segment</h3><p class="g-note">Share with secondary or tertiary education, and share earning above GH₵1,000 a month.</p><div class="g-chart" data-draw="segtable" data-source="segments"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= VOICES ================= -->
+  <section class="g-page" id="voices" role="tabpanel" hidden>
+    <div class="g-sec">
+      <h2 class="g-h2">In their own words</h2>
+      <p>Question 12a asked workers to explain their view of AI in tax collection. All <span data-draw="v" data-source="stats" data-field="display" data-where="metric=comments_n">—</span> written answers were coded into one theme each. Negative themes far outnumber positive ones, and most negatives are about trust, not technology.</p>
+      <div class="g-grid wide">
+        <div class="g-card"><h3>Themes in the written comments</h3><p class="g-note">Number of comments per theme.</p><div class="g-chart" data-draw="themes" data-source="themes"></div></div>
+        <div class="g-card">
+          <h3>Representative voices</h3>
+          <blockquote class="g-quote">“A good AI and big data system will eliminate corruption and cheating in tax payments.”</blockquote>
+          <p class="g-note">Tertiary-educated taxi driver, Kumasi Taxi Drivers Association</p>
+          <blockquote class="g-quote">“AI and Big data will make no difference in a corrupt institutions.”</blockquote>
+          <p class="g-note">Trader with secondary education</p>
+          <blockquote class="g-quote">“AI and big will only work better if there is more education.”</blockquote>
+          <p class="g-note">Vocationally trained artisan</p>
+        </div>
+      </div>
+      <div class="g-card" id="word-cloud">
+        <h3>Words workers used about AI</h3>
+        <p class="g-note">Size shows how often a word appears across the written comments. Words that repeat the question (AI, big data, tax, collection) and filler words are left out. Hover a word for its count.</p>
+        <div class="g-cloud" data-draw="cloud" data-source="words"></div>
+      </div>
+      <div class="g-card">
+        <h3>All comments</h3>
+        <div class="g-ctrl">
+          <input id="g-search" type="search" placeholder="Search comments" aria-label="Search comments">
+          <select id="g-theme" data-draw="themesel" data-source="themes" aria-label="Theme"></select>
+        </div>
+        <div class="g-tablewrap">
+          <table data-source="comments" data-row-key="id">
+            <thead><tr><th data-field="id">#</th><th data-field="comment">Comment</th><th data-field="theme">Theme</th><th data-field="education">Education</th><th data-field="work">Work</th><th data-field="heard_ai">Heard of AI</th><th data-field="ai_view">AI view</th></tr></thead>
+            <tbody data-draw="comments" data-source="comments"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERTS ================= -->
+  <section class="g-page" id="experts" role="tabpanel" hidden>
+    <div class="g-sec">
+      <h2 class="g-h2">The professionals: sceptical of today's system, confident AI can work</h2>
+      <p>Accountants, auditors, tax officers, economists and data analysts, mostly in Ghana's private sector. Not one rates the current system “very effective”, and none calls an AI-driven system infeasible, but most attach conditions.</p>
+      <div class="g-grid">
+        <div class="g-card"><h3>Current tax system effectiveness</h3><p class="g-note">Mobilising revenue from the informal sector.</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="system_effectiveness"></div></div>
+        <div class="g-card"><h3>Optimism about GRA's 2024 Modified Taxation System</h3><p class="g-note">Will it broaden the base?</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="mts_optimism"></div></div>
+        <div class="g-card"><h3>Verdict on the E-Levy</h3><p class="g-note">One answer.</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="elevy"></div></div>
+        <div class="g-card"><h3>Main collection challenges</h3><p class="g-note">Select all that apply.</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="challenges"></div></div>
+        <div class="g-card"><h3>What would most encourage compliance</h3><p class="g-note">One answer.</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="encourage"></div></div>
+        <div class="g-card"><h3>Feasibility of an AI-driven tax system</h3><p class="g-note">Given today's infrastructure.</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="ai_feasibility"></div></div>
+      </div>
+    </div>
+    <div class="g-sec">
+      <h2 class="g-h2">Where AI should be pointed</h2>
+      <div class="g-grid">
+        <div class="g-card"><h3>Most promising AI applications</h3><p class="g-note">Select all that apply.</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="applications"></div></div>
+        <div class="g-card"><h3>Most crucial data sources</h3><p class="g-note">Select all that apply.</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="data_sources"></div></div>
+        <div class="g-card"><h3>Uses against evasion and under-reporting</h3><p class="g-note">Select all that apply.</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="uses"></div></div>
+        <div class="g-card"><h3>Effectiveness of existing technologies</h3><p class="g-note">Rated by each professional.</p><div class="g-chart" data-draw="stack" data-source="prof_grid" data-q="tech_rating"></div></div>
+        <div class="g-card"><h3>Would limiting cash work?</h3><p class="g-note">Limiting physical cash for artisans' services.</p><div class="g-chart" data-draw="stack" data-source="prof_grid" data-q="cash_limits"></div></div>
+        <div class="g-card"><h3>Feasibility of the cash policies</h3><p class="g-note">In Ghana's current context.</p><div class="g-chart" data-draw="stack" data-source="prof_grid" data-q="feasibility_policies"></div></div>
+        <div class="g-card"><h3>Expected impact of going cashless on workers</h3><p class="g-note">From the informal worker's perspective.</p><div class="g-chart" data-draw="stack" data-source="prof_grid" data-q="cashless_impact"></div></div>
+        <div class="g-card"><h3>Obstacles to AI in informal-sector taxation</h3><p class="g-note">How much each factor hinders.</p><div class="g-chart" data-draw="stack" data-source="prof_grid" data-q="obstacles"></div></div>
+      </div>
+    </div>
+    <div class="g-sec">
+      <h2 class="g-h2">Conditions for success</h2>
+      <div class="g-grid">
+        <div class="g-card"><h3>Risks of AI in tax administration</h3><p class="g-note">Select all that apply.</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="risks"></div></div>
+        <div class="g-card"><h3>Policy priorities</h3><p class="g-note">Select all that apply.</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="policies"></div></div>
+        <div class="g-card"><h3>How AI could cut corruption</h3><p class="g-note">Select all that apply.</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="transparency"></div></div>
+        <div class="g-card"><h3>Expected outcome in five years</h3><p class="g-note">One answer.</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="outcomes"></div></div>
+        <div class="g-card"><h3>Ethical priorities (open answers)</h3><p class="g-note"><span data-draw="v" data-source="prof_freq" data-field="base" data-where="q=ethics_themes&amp;label=Data privacy and security">—</span> written answers, coded by theme; an answer can carry more than one.</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="ethics_themes"></div></div>
+        <div class="g-card"><h3>Who answered</h3><p class="g-note">Affiliation (labels merged where the form split “Private sector”).</p><div class="g-chart" data-draw="hbar" data-source="prof_freq" data-q="affiliation"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MTN ================= -->
+  <section class="g-page" id="mtn" role="tabpanel" hidden>
+    <div class="g-sec">
+      <h2 class="g-h2">MTN Ghana: ready to share data, not to run the tax tool</h2>
+      <p>One completed questionnaire from Ghana's largest mobile-money operator. It is a single institutional response, so it describes a stated position rather than a measured share. Read against the worker survey, three tensions stand out.</p>
+      <div class="g-find">
+        <article><h3>Data, yes. Tool, no.</h3><p>MTN would share mobile-money transaction data with GRA under legal frameworks, but says an AI tax dashboard for workers is outside its scope. GRA has to own the taxpayer-facing tool.</p></article>
+        <article><h3>Automatic deduction meets distrust</h3><p>MTN's preferred optimisation is automatic tax deduction from MoMo transactions. Among workers, <b class="g-num" data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=barriers&amp;key=c">—</b>% distrust government and <b class="g-num" data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=concerns&amp;key=c">—</b>% fear misuse of their data. Silent deduction risks pushing activity back into cash.</p></article>
+        <article><h3>Both name the same barrier</h3><p>MTN expects workers to resist digital platforms for fear of taxation, and names transaction fees as the main reason they avoid MoMo. That matches the workers' own “taxes too high” answer at <b class="g-num" data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=barriers&amp;key=d">—</b>%.</p></article>
+      </div>
+      <div class="g-card"><h3>MTN's answers, by section</h3><p class="g-note">Transcribed from the scanned questionnaire. The open question on further support was left blank.</p><div class="g-chart g-mtn" data-draw="mtn" data-source="mtn"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= ROADMAP ================= -->
+  <section class="g-page" id="roadmap" role="tabpanel" hidden>
+    <div class="g-sec">
+      <h2 class="g-h2">From the Ghana evidence to an African policy roadmap</h2>
+      <p>The paper's recommendations, sequenced and tied to the survey result that justifies each one. The order follows the data: trust and literacy come before automation, because acceptance of AI collapses where awareness is missing.</p>
+      <div class="g-phase">
+        <article>
+          <span class="g-when">Phase 1 · Year 1 · Build trust</span>
+          <h3>Make taxes visible and teach the tools</h3>
+          <ul>
+            <li>Publish where informal-sector taxes go, market by market. <em>Evidence:</em> <b class="g-num" data-draw="v" data-source="stats" data-field="display" data-where="metric=paradox_pct">—</b>% of those willing to pay doubt it makes a difference.</li>
+            <li>Digital tax literacy through trade associations, MoMo agents, radio and WhatsApp. <em>Evidence:</em> awareness lifts positive views from <span data-draw="v" data-source="stats" data-field="display" data-where="metric=pos_if_not">—</span>% to <span data-draw="v" data-source="stats" data-field="display" data-where="metric=pos_if_heard">—</span>%.</li>
+            <li>A data-protection charter for tax use of MoMo data, agreed with operators. <em>Evidence:</em> privacy concern at <span data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=concerns&amp;key=a">—</span>% of workers and <span data-draw="v" data-source="prof_freq" data-field="n" data-where="q=risks&amp;label=Data privacy and security">—</span> of <span data-draw="v" data-source="stats" data-field="display" data-where="metric=n_professional">—</span> professionals.</li>
+          </ul>
+        </article>
+        <article>
+          <span class="g-when">Phase 2 · Years 2–3 · Pilot</span>
+          <h3>Voluntary digital filing with the ready segment</h3>
+          <ul>
+            <li>Government-endorsed e-invoicing app piloted in Accra, Kumasi and Tamale markets and transport terminals. <em>Evidence:</em> professionals rate electronic invoicing the most effective technology.</li>
+            <li>Register businesses through associations (GPRTU, hairdressers, artisans), with group incentives. <em>Evidence:</em> record-keeping is the top challenge for <span data-draw="v" data-source="prof_freq" data-field="n" data-where="q=challenges&amp;label=Poor record-keeping">—</span> of <span data-draw="v" data-source="stats" data-field="display" data-where="metric=n_professional">—</span> professionals.</li>
+            <li>Target the <span data-draw="v" data-source="stats" data-field="display" data-where="metric=segment_ready">—</span>% ready adopters first; keep an assisted cash channel for the resistant <span data-draw="v" data-source="stats" data-field="display" data-where="metric=segment_resistant">—</span>%.</li>
+          </ul>
+        </article>
+        <article>
+          <span class="g-when">Phase 3 · Years 4–5 · Scale with oversight</span>
+          <h3>AI-assisted assessment under audit</h3>
+          <ul>
+            <li>Ghana Card–TIN–MoMo linkage for risk scoring and presumptive assessment, using aggregated data MTN has said it can share.</li>
+            <li>An AI ethics committee auditing models for bias; human review of every flagged case. <em>Evidence:</em> the most common worker fear is AI used to cheat (<span data-draw="v" data-source="themes" data-field="n" data-where="theme=AI as a tool for cheating or manipulation">—</span> of <span data-draw="v" data-source="stats" data-field="display" data-where="metric=comments_n">—</span> comments).</li>
+            <li>Track success as a broader base before revenue: <span data-draw="v" data-source="prof_freq" data-field="n" data-where="q=outcomes&amp;label=Broader tax base">—</span> of <span data-draw="v" data-source="stats" data-field="display" data-where="metric=n_professional">—</span> professionals expect that outcome first.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+    <div class="g-sec">
+      <h2 class="g-h2">Where Ghana stands against Kenya and South Africa</h2>
+      <p>From the paper's comparative review of the three revenue authorities.</p>
+      <div class="g-tablewrap" style="max-height:none">
+        <table>
+          <thead><tr><th>Capability</th><th>South Africa (SARS)</th><th>Kenya (KRA)</th><th>Ghana (GRA)</th></tr></thead>
+          <tbody>
+            <tr><td>Digital filing</td><td>Auto-assessment of returns</td><td>iTax: real-time registration, filing and monitoring</td><td>e-filing and digital tax clearance certificates</td></tr>
+            <tr><td>Invoicing</td><td>—</td><td>eTIMS electronic invoicing</td><td>Not yet for the informal sector</td></tr>
+            <tr><td>Evasion detection</td><td>Machine-learning non-compliance models; crypto tracking</td><td>ML on taxpayer behaviour</td><td>Minimal AI in tax administration</td></tr>
+            <tr><td>Mobile money</td><td>—</td><td>M-Pesa transaction tracking</td><td>MoMo used to collect the E-Levy</td></tr>
+            <tr><td>Taxpayer support</td><td>AI virtual assistant (Dec 2024)</td><td>WhatsApp chatbot for SMEs</td><td>—</td></tr>
+            <tr><td>Strategy</td><td>National AI planning and government summit document</td><td>Konza Technopolis digital hub</td><td>Ghana Card, Ghana.gov and MoMo as foundations</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= METHOD ================= -->
+  <section class="g-page" id="method" role="tabpanel" hidden>
+    <div class="g-sec">
+      <h2 class="g-h2">Does the paper match the raw questionnaires?</h2>
+      <p>Every informal-sector form was re-coded from the scans and compared with the figures in the paper. 27 of the 29 figures the paper reports agree with the re-coded data within five percentage points. Both exceptions are in education: the paper reports no formal / secondary / tertiary only, while <span data-draw="v" data-source="informal_freq" data-field="pct" data-where="q=education&amp;key=vocational">—</span>% of forms record vocational training, which the paper's split appears to fold into other groups.</p>
+      <div class="g-card"><h3>Paper vs re-coded data</h3><p class="g-note">Hollow dot: paper. Solid dot: re-coded. A highlighted line marks a gap of five points or more.</p><div class="g-chart" data-draw="dumbbell" data-source="reconcile"></div></div>
+    </div>
+    <div class="g-sec">
+      <h2 class="g-h2">Method and limits</h2>
+      <div class="g-grid">
+        <div class="g-card"><h3>How the data was built</h3><ul class="g-list">
+          <li><span data-draw="v" data-source="stats" data-field="display" data-where="metric=n_informal">—</span> informal-sector questionnaires (four scanned pages each) coded by hand into a respondent-level file; ticks and circles both counted.</li>
+          <li>Shares use those who answered each question as the base; blanks are excluded, never counted as “no”.</li>
+          <li>95% Wilson intervals for every informal-sector share; Spearman, Kruskal–Wallis and Fisher exact tests for associations.</li>
+          <li>Professional results transcribed from the Google Forms summary (n = <span data-draw="v" data-source="stats" data-field="display" data-where="metric=n_professional">—</span>); MTN from one scanned questionnaire.</li>
+        </ul></div>
+        <div class="g-card"><h3>What the data cannot show</h3><ul class="g-list">
+          <li>A convenience sample of this size is not representative of Ghana's informal sector, let alone Sub-Saharan Africa's; it is case-study evidence, and shares carry wide intervals.</li>
+          <li>Answers are self-reported and may lean towards what respondents think is expected, especially on tax.</li>
+          <li>Associations are not causes: education, awareness and attitudes move together.</li>
+          <li>The readiness score is a transparent heuristic, not a validated scale.</li>
+          <li>One respondent's last page was missing from the scan; that form has no AI answers.</li>
+        </ul></div>
+        <div class="g-card"><h3>Coding notes</h3><ul class="g-list">
+          <li>Income bands are monthly, in Ghana cedis.</li>
+          <li>The cash-preference question was answered by fewer workers than hesitated about MoMo, including some who said they were comfortable with MoMo.</li>
+          <li>Comment themes are single-coded by the analyst; the full text of every comment is on the Workers' voices page.</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STORY FILMS ================= -->
+  <section class="g-page" id="films" role="tabpanel" hidden>
+    <div class="g-sec">
+      <h2 class="g-h2">Story films</h2>
+      <p>Three short animated films, each in three acts: the payment rails that already exist, the trust gap, and the path to closing it. Every figure in them comes from this dashboard's data. Play them with sound and a narrator.</p>
+    </div>
+    <div class="g-films" data-draw="films" data-source="stats informal_freq prof_freq segments">—</div>
+  </section>
+
+  <footer class="g-foot">
+    <p>Sources: Ghana case-study informal-sector survey (n = <span data-draw="v" data-source="stats" data-field="display" data-where="metric=n_informal">—</span>), professional survey (n = <span data-draw="v" data-source="stats" data-field="display" data-where="metric=n_professional">—</span>) and MTN Ghana questionnaire, conducted for the GCA paper; comparative review from the same paper.</p>
+    <p>© 2026 Osman Zakaria, PMP</p>
+  </footer>
+</div>
+
+<script>{
+
+/* shared helpers */
+window.G = (() => {
+  const rows = (id) => { const s = dash.data(id); return s.status === 'ok' ? s.data : null; };
+  const failed = (id) => { const s = dash.data(id).status; return s === 'error' || s === 'connect' || s === 'declined'; };
+  const fail = (el) => { const d = document.createElement('div'); d.className = 'g-fail'; d.textContent = 'Failed to load'; el.replaceChildren(d); };
+  const parseWhere = (w) => (w || '').split('&').filter(Boolean).map((p) => p.split('=').map(decodeURIComponent));
+  const pick = (data, where) => { const c = parseWhere(where); return data.find((r) => c.every(([k, v]) => String(r[k]) === v)); };
+  const color = (i) => getComputedStyle(document.querySelector('.g')).getPropertyValue(`--g-c${i % 4}`).trim() || dash.colors[i % dash.colors.length];
+  const css = (name) => getComputedStyle(document.querySelector('.g')).getPropertyValue(name).trim();
+  const tip = (box) => {
+    let t = box.querySelector(':scope > .g-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'g-tip'; t.hidden = true; box.appendChild(t); }
+    return {
+      show(ev, lines) {
+        t.replaceChildren(...lines.map((l, i) => { const d = document.createElement('div'); d.textContent = l; if (i === 0) d.className = 'g-tip-h'; return d; }));
+        t.hidden = false;
+        const r = box.getBoundingClientRect();
+        let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
+        if (x + t.offsetWidth > r.width) x = Math.max(0, ev.clientX - r.left - t.offsetWidth - 14);
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+      },
+      hide() { t.hidden = true; },
+    };
+  };
+  const svgIn = (el, w, h) => {
+    const svg = d3.create('svg').attr('width', '100%').attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img');
+    el.replaceChildren(svg.node());
+    return svg;
+  };
+  const wrap = (text, max) => {
+    const words = String(text).split(' '); const lines = []; let cur = '';
+    words.forEach((w) => { if ((cur + ' ' + w).trim().length > max && cur) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
+    if (cur) lines.push(cur); return lines;
+  };
+  return { rows, failed, fail, pick, color, css, tip, svgIn, wrap, state: { q: '', theme: '' } };
+})();
+
+}</script>
+
+<script>{
+
+/* single values inside sentences and tiles */
+dash.draw('v', (el) => {
+  const d = G.rows(el.dataset.source);
+  const r = d && G.pick(d, el.dataset.where);
+  const v = r ? r[el.dataset.field] : null;
+  el.textContent = v === null || v === undefined ? '—' : String(v);
+});
+
+/* decorative stripe in the series colours */
+dash.draw('stripe', (el) => {
+  // a row of stamped triangles in the palette's teal, amber and magenta; the band colour shows between them
+  const w = 720, h = 14, n = 40, step = w / n;
+  const cols = [G.css('--g-copper'), G.css('--g-ochre'), G.css('--g-cream')];
+  const svg = d3.select(el).attr('viewBox', `0 0 ${w} ${h}`).attr('preserveAspectRatio', 'none');
+  svg.selectAll('path').data(d3.range(n)).join('path')
+    .attr('d', (i) => `M${i * step + 1},${h} L${(i + 1) * step - 1},${h} L${(i + 0.5) * step},0 Z`)
+    .attr('fill', (i) => cols[i % 3]);
+});
+
+/* tabs */
+const tabs = document.querySelectorAll('.g-tab');
+const open = (id) => {
+  if (!document.getElementById(id)) return;
+  document.querySelectorAll('.g-page').forEach((p) => { p.hidden = p.id !== id; });
+  tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+  dash.setLink(id);
+};
+tabs.forEach((t) => t.addEventListener('click', () => open(t.dataset.tab)));
+const start = location.hash.slice(1);
+if (start && document.querySelector(`.g-tab[data-tab="${start}"]`)) open(start);
+
+}</script>
+
+<script>{
+
+/* horizontal bars, label above bar, optional 95% CI whiskers */
+dash.draw('hbar', (el) => {
+  const src = el.dataset.source;
+  if (G.failed(src)) return G.fail(el);
+  const d = G.rows(src); if (!d) { el.replaceChildren(); return; }
+  const r = d.filter((x) => x.q === el.dataset.q).sort((a, b) => a.order - b.order);
+  const ci = el.dataset.ci === '1';
+  const W = Math.max(260, el.clientWidth || 360), row = 40, top = 4;
+  const H = top + r.length * row;
+  const valW = 78;
+  const x = d3.scaleLinear([0, 100], [0, W - valW]);
+  const svg = G.svgIn(el, W, H);
+  const t = G.tip(el);
+  const max = d3.max(r, (v) => v.pct);
+  const g = svg.selectAll('g').data(r).join('g').attr('transform', (v, i) => `translate(0,${top + i * row})`);
+  g.append('text').attr('y', 12).attr('font-size', 12).attr('fill', 'var(--color-fg)').text((v) => v.label);
+  g.append('rect').attr('x', 0).attr('y', 18).attr('width', W - valW).attr('height', 12).attr('rx', 3).attr('fill', 'var(--cds-chart-grid)');
+  g.append('rect').attr('class', 'g-grow').attr('x', 0).attr('y', 18).attr('height', 12).attr('rx', 3)
+    .attr('width', (v) => Math.max(v.pct > 0 ? 3 : 0, x(v.pct)))
+    .attr('fill', G.color(0)).attr('fill-opacity', (v) => (v.pct === max ? 1 : 0.62));
+  if (ci) {
+    g.append('line').attr('x1', (v) => x(v.lo)).attr('x2', (v) => x(v.hi)).attr('y1', 24).attr('y2', 24)
+      .attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.25).attr('stroke-opacity', 0.55);
+    g.selectAll('.cap').data((v) => [v.lo, v.hi]).join('line').attr('x1', (u) => x(u)).attr('x2', (u) => x(u)).attr('y1', 20).attr('y2', 28)
+      .attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.25).attr('stroke-opacity', 0.55);
+  }
+  g.append('text').attr('x', W).attr('y', 29).attr('text-anchor', 'end').attr('font-size', 12)
+    .attr('font-variant-numeric', 'tabular-nums').attr('fill', 'var(--color-fg)')
+    .text((v) => `${v.pct}%`).append('tspan').attr('fill', 'var(--color-fg-muted)').text((v) => ` · ${v.n}`);
+  g.append('rect').attr('x', 0).attr('y', 0).attr('width', W).attr('height', row).attr('fill', 'transparent')
+    .on('mousemove', (ev, v) => t.show(ev, [v.label, `${v.pct}% (${v.n} of ${v.base})`].concat(ci ? [`95% interval ${v.lo}–${v.hi}%`] : [])))
+    .on('mouseleave', () => t.hide());
+});
+
+/* 100% stacked bars for rating grids and cross-tabs */
+dash.draw('stack', (el) => {
+  const src = el.dataset.source;
+  if (G.failed(src)) return G.fail(el);
+  const d = G.rows(src); if (!d) { el.replaceChildren(); return; }
+  const key = el.dataset.key || 'q';
+  const r = d.filter((x) => x[key] === el.dataset.q);
+  const rowsL = [...new Map(r.map((v) => [v.ri, v.row])).entries()].sort((a, b) => a[0] - b[0]);
+  const cols = [...new Map(r.map((v) => [v.ci, v.col])).entries()].sort((a, b) => a[0] - b[0]).map((c) => c[1]);
+  const k = cols.length;
+  // ordinal ramp: positive end strongest; a trailing "not familiar / not significant / negative" stays muted
+  const fillOf = (j) => {
+    if (el.dataset.scale === 'likert') return j < 2 ? G.color(0) : j === 2 ? 'var(--cds-chart-muted)' : G.color(1);
+    return G.color(0);
+  };
+  const opOf = (j) => {
+    if (el.dataset.scale === 'likert') return [1, 0.6, 1, 0.6, 1][j];
+    return Math.max(0.16, 1 - j * (0.8 / Math.max(1, k - 1)));
+  };
+  const W = Math.max(260, el.clientWidth || 360), row = 46;
+  const legendLines = Math.ceil(k / (W < 420 ? 2 : 3));
+  const legH = legendLines * 18 + 6;
+  const H = legH + rowsL.length * row;
+  const x = d3.scaleLinear([0, 1], [0, W]);
+  const svg = G.svgIn(el, W, H);
+  const t = G.tip(el);
+  const per = W < 420 ? 2 : 3;
+  const lg = svg.append('g').selectAll('g').data(cols).join('g')
+    .attr('transform', (c, j) => `translate(${(j % per) * (W / per)},${Math.floor(j / per) * 18})`);
+  lg.append('rect').attr('width', 10).attr('height', 10).attr('y', 2).attr('rx', 2).attr('fill', (c, j) => fillOf(j)).attr('fill-opacity', (c, j) => opOf(j));
+  lg.append('text').attr('x', 15).attr('y', 11).attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text((c) => c);
+  rowsL.forEach(([ri, label], i) => {
+    const cells = r.filter((v) => v.ri === ri).sort((a, b) => a.ci - b.ci);
+    const tot = d3.sum(cells, (v) => v.n) || 1;
+    let acc = 0;
+    const y0 = legH + i * row;
+    svg.append('text').attr('x', 0).attr('y', y0 + 12).attr('font-size', 12).attr('fill', 'var(--color-fg)').text(`${label} (n = ${tot})`);
+    cells.forEach((v) => {
+      const w = x(v.n / tot), x0 = x(acc / tot); acc += v.n;
+      if (!v.n) return;
+      svg.append('rect').attr('x', x0 + 1).attr('y', y0 + 18).attr('width', Math.max(1, w - 2)).attr('height', 18).attr('rx', 2)
+        .attr('fill', fillOf(v.ci)).attr('fill-opacity', opOf(v.ci))
+        .on('mousemove', (ev) => t.show(ev, [label, `${v.col}: ${v.n} of ${tot} (${(100 * v.n / tot).toFixed(0)}%)`]))
+        .on('mouseleave', () => t.hide());
+      if (w > 30) svg.append('text').attr('x', x0 + w / 2).attr('y', y0 + 31).attr('text-anchor', 'middle').attr('font-size', 11)
+        .attr('pointer-events', 'none').attr('fill', opOf(v.ci) > 0.55 && fillOf(v.ci) !== 'var(--cds-chart-muted)' ? 'var(--color-bg)' : 'var(--color-fg)').text(v.n);
+    });
+  });
+});
+
+/* heatmap of a cross-tab, shaded by row share */
+dash.draw('heat', (el) => {
+  if (G.failed('crosstab')) return G.fail(el);
+  const d = G.rows('crosstab'); if (!d) { el.replaceChildren(); return; }
+  const r = d.filter((x) => x.table === el.dataset.q);
+  const rowsL = [...new Map(r.map((v) => [v.ri, v.row])).entries()].sort((a, b) => a[0] - b[0]);
+  const cols = [...new Map(r.map((v) => [v.ci, v.col])).entries()].sort((a, b) => a[0] - b[0]).map((c) => c[1]);
+  const W = Math.max(280, el.clientWidth || 420);
+  const lw = W < 420 ? 84 : 120, cw = (W - lw) / cols.length, ch = 34;
+  const maxChars = Math.max(6, Math.floor(cw / 6.2));
+  const headLines = cols.map((c) => G.wrap(c, maxChars));
+  const hh = d3.max(headLines, (l) => l.length) * 13 + 8;
+  const H = hh + rowsL.length * ch;
+  const svg = G.svgIn(el, W, H);
+  const t = G.tip(el);
+  headLines.forEach((lines, j) => {
+    const tx = svg.append('text').attr('x', lw + j * cw + cw / 2).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)');
+    lines.forEach((l, k) => tx.append('tspan').attr('x', lw + j * cw + cw / 2).attr('y', 11 + k * 13).text(l));
+  });
+  rowsL.forEach(([ri, label], i) => {
+    const cells = r.filter((v) => v.ri === ri).sort((a, b) => a.ci - b.ci);
+    const tot = d3.sum(cells, (v) => v.n);
+    const y = hh + i * ch;
+    const lines = G.wrap(`${label}`, W < 420 ? 12 : 18);
+    const tx = svg.append('text').attr('font-size', 11).attr('fill', 'var(--color-fg)');
+    lines.forEach((l, k) => tx.append('tspan').attr('x', 0).attr('y', y + ch / 2 + 4 - (lines.length - 1) * 6 + k * 12).text(l));
+    cells.forEach((v, j) => {
+      const share = tot ? v.n / tot : 0;
+      svg.append('rect').attr('x', lw + j * cw + 1).attr('y', y + 1).attr('width', cw - 2).attr('height', ch - 2).attr('rx', 3)
+        .attr('fill', 'var(--cds-chart-grid)');
+      svg.append('rect').attr('x', lw + j * cw + 1).attr('y', y + 1).attr('width', cw - 2).attr('height', ch - 2).attr('rx', 3)
+        .attr('fill', G.color(0)).attr('fill-opacity', share * 0.9)
+        .on('mousemove', (ev) => t.show(ev, [`${label} · ${v.col}`, `${v.n} of ${tot} (${(100 * share).toFixed(0)}% of row)`]))
+        .on('mouseleave', () => t.hide());
+      svg.append('text').attr('x', lw + j * cw + cw / 2).attr('y', y + ch / 2 + 4).attr('text-anchor', 'middle').attr('font-size', 11)
+        .attr('pointer-events', 'none').attr('font-variant-numeric', 'tabular-nums')
+        .attr('fill', share > 0.5 ? 'var(--color-bg)' : 'var(--color-fg)').text(tot ? `${Math.round(100 * share)}%` : '');
+    });
+  });
+});
+
+/* diverging likert bars */
+dash.draw('likert', (el) => {
+  if (G.failed('informal_freq')) return G.fail(el);
+  const d = G.rows('informal_freq'); if (!d) { el.replaceChildren(); return; }
+  const qs = el.dataset.qs.split(','), labels = el.dataset.labels.split('|');
+  const order = ['strongly_disagree', 'disagree', 'neutral', 'agree', 'strongly_agree'];
+  const name = { strongly_disagree: 'Strongly disagree', disagree: 'Disagree', neutral: 'Neutral', agree: 'Agree', strongly_agree: 'Strongly agree' };
+  const fill = { strongly_disagree: G.color(1), disagree: G.color(1), neutral: 'var(--cds-chart-muted)', agree: G.color(0), strongly_agree: G.color(0) };
+  const op = { strongly_disagree: 1, disagree: 0.55, neutral: 1, agree: 0.55, strongly_agree: 1 };
+  const W = Math.max(280, el.clientWidth || 600), row = 58, legH = W < 480 ? 42 : 24;
+  const H = legH + qs.length * row + 16;
+  const side = W < 480 ? 34 : 54;
+  const x = d3.scaleLinear([-100, 100], [side, W - side]);
+  const svg = G.svgIn(el, W, H);
+  const t = G.tip(el);
+  const per = W < 480 ? 3 : 5;
+  order.forEach((k, j) => {
+    const gx = (j % per) * ((W) / per), gy = Math.floor(j / per) * 18;
+    svg.append('rect').attr('x', gx).attr('y', gy + 2).attr('width', 10).attr('height', 10).attr('rx', 2).attr('fill', fill[k]).attr('fill-opacity', op[k]);
+    svg.append('text').attr('x', gx + 15).attr('y', gy + 11).attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text(name[k]);
+  });
+  qs.forEach((q, i) => {
+    const items = Object.fromEntries(d.filter((v) => v.q === q).map((v) => [v.key, v]));
+    const y0 = legH + i * row;
+    svg.append('text').attr('x', 0).attr('y', y0 + 14).attr('font-size', 12).attr('fill', 'var(--color-fg)').text(`${labels[i]} (n = ${items.neutral ? items.neutral.base : ''})`);
+    let left = -((items.strongly_disagree?.pct || 0) + (items.disagree?.pct || 0) + (items.neutral?.pct || 0) / 2);
+    order.forEach((k) => {
+      const v = items[k]; if (!v) return;
+      const x0 = x(left), x1 = x(left + v.pct); left += v.pct;
+      svg.append('rect').attr('x', x0 + 1).attr('y', y0 + 22).attr('width', Math.max(1, x1 - x0 - 2)).attr('height', 20).attr('rx', 2)
+        .attr('fill', fill[k]).attr('fill-opacity', op[k])
+        .on('mousemove', (ev) => t.show(ev, [labels[i], `${name[k]}: ${v.pct}% (${v.n})`])).on('mouseleave', () => t.hide());
+    });
+    const neg = (items.strongly_disagree?.pct || 0) + (items.disagree?.pct || 0);
+    const pos = (items.strongly_agree?.pct || 0) + (items.agree?.pct || 0);
+    svg.append('text').attr('x', 0).attr('y', y0 + 37).attr('font-size', 12).attr('fill', 'var(--color-fg)').attr('font-variant-numeric', 'tabular-nums').text(`${neg.toFixed(0)}%`);
+    svg.append('text').attr('x', W).attr('y', y0 + 37).attr('text-anchor', 'end').attr('font-size', 12).attr('fill', 'var(--color-fg)').attr('font-variant-numeric', 'tabular-nums').text(`${pos.toFixed(0)}%`);
+  });
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', legH + 16).attr('y2', H - 8).attr('stroke', 'var(--cds-chart-axis)');
+});
+
+}</script>
+
+<script>{
+
+/* readiness strip: one dot per worker, by education */
+dash.draw('strip', (el) => {
+  if (G.failed('readiness')) return G.fail(el);
+  const d = G.rows('readiness'); if (!d) { el.replaceChildren(); return; }
+  const LO = 2.25, HI = 3.5;
+  const edu = [['tertiary', 'Tertiary'], ['secondary', 'Secondary'], ['vocational', 'Vocational'], ['none', 'No formal']];
+  const segCol = { 'Ready adopters': G.color(0), 'Persuadable middle': G.color(2), Resistant: G.color(1) };
+  const W = Math.max(280, el.clientWidth || 500), lw = W < 420 ? 70 : 90, legH = 24, axH = 22;
+  const r = W < 420 ? 4.5 : 5.5;
+  const x = d3.scaleLinear([0, 5], [lw + r, W - r]);
+  // stack dots that share an education row and score
+  const groups = d3.group(d, (v) => v.edu, (v) => v.score);
+  const maxStack = d3.max([...groups.values()].flatMap((m) => [...m.values()].map((a) => a.length)));
+  const band = Math.max(36, maxStack * (r * 2 + 1) + 8);
+  const H = legH + edu.length * band + axH;
+  const svg = G.svgIn(el, W, H);
+  const t = G.tip(el);
+  const yTop = legH, yBot = legH + edu.length * band;
+  [[0, LO, 'Resistant'], [LO, HI, 'Persuadable middle'], [HI, 5, 'Ready adopters']].forEach(([a, b, s], i) => {
+    svg.append('rect').attr('x', x(a)).attr('y', yTop).attr('width', x(b) - x(a)).attr('height', yBot - yTop).attr('fill', segCol[s]).attr('fill-opacity', 0.06);
+  });
+  [LO, HI].forEach((c) => svg.append('line').attr('x1', x(c)).attr('x2', x(c)).attr('y1', yTop).attr('y2', yBot)
+    .attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3'));
+  const legItems = ['Resistant', 'Persuadable middle', 'Ready adopters'];
+  const lgW = W / 3;
+  legItems.forEach((s, i) => {
+    svg.append('circle').attr('cx', i * lgW + 5).attr('cy', 8).attr('r', 5).attr('fill', segCol[s]);
+    svg.append('text').attr('x', i * lgW + 14).attr('y', 12).attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text(s);
+  });
+  edu.forEach(([k, label], i) => {
+    const yc = legH + i * band + band / 2;
+    svg.append('line').attr('x1', lw).attr('x2', W).attr('y1', legH + (i + 1) * band).attr('y2', legH + (i + 1) * band).attr('stroke', 'var(--cds-chart-grid)');
+    svg.append('text').attr('x', 0).attr('y', yc + 4).attr('font-size', 11).attr('fill', 'var(--color-fg)').text(label);
+    const m = groups.get(k); if (!m) return;
+    m.forEach((arr, score) => arr.forEach((v, j) => {
+      const off = (j - (arr.length - 1) / 2) * (r * 2 + 1);
+      svg.append('circle').attr('cx', x(score)).attr('cy', yc + off).attr('r', r).attr('fill', segCol[v.segment])
+        .attr('stroke', 'var(--color-panel)').attr('stroke-width', 1.5)
+        .on('mousemove', (ev) => t.show(ev, [`Respondent ${v.id} · ${v.segment}`, `Score ${v.score} of 5`, `${label}, ${v.business}, income ${v.income || 'not given'}`]))
+        .on('mouseleave', () => t.hide());
+    }));
+  });
+  const ax = svg.append('g').attr('transform', `translate(0,${yBot})`);
+  [0, 1, 2, 3, 4, 5].forEach((v) => ax.append('text').attr('x', x(v)).attr('y', 15).attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', 'var(--color-fg-muted)').text(v));
+});
+
+/* waffle: should pay but doubt impact */
+dash.draw('waffle', (el) => {
+  if (G.failed('stats')) return G.fail(el);
+  const d = G.rows('stats'); if (!d) { el.replaceChildren(); return; }
+  const val = (m) => Number(G.pick(d, `metric=${m}`)?.value || 0);
+  const total = val('n_informal'), k = val('paradox_k'), n = val('paradox_n');
+  const cats = [[k, 1, 'Should pay, doubt impact'], [n - k, 0.5, 'Should pay, no doubt'], [total - n, 0.15, 'No or not sure']];
+  const cells = cats.flatMap(([c, o, l]) => d3.range(c).map(() => ({ o, l })));
+  const W = Math.max(240, el.clientWidth || 300), per = W < 360 ? 11 : 18, s = Math.min(22, (W - (per - 1) * 3) / per);
+  const rowsN = Math.ceil(cells.length / per);
+  const H = rowsN * (s + 3);
+  const svg = G.svgIn(el, W, H);
+  const t = G.tip(el);
+  svg.selectAll('rect').data(cells).join('rect')
+    .attr('x', (c, i) => (i % per) * (s + 3)).attr('y', (c, i) => Math.floor(i / per) * (s + 3))
+    .attr('width', s).attr('height', s).attr('rx', 3).attr('fill', G.color(0)).attr('fill-opacity', (c) => c.o)
+    .on('mousemove', (ev, c) => t.show(ev, [c.l, `${cats.find((x) => x[2] === c.l)[0]} of ${total} workers`])).on('mouseleave', () => t.hide());
+});
+
+/* segment profile table */
+dash.draw('segtable', (el) => {
+  if (G.failed('segments')) return G.fail(el);
+  const d = G.rows('segments'); if (!d) { el.replaceChildren(); return; }
+  const W = Math.max(280, el.clientWidth || 600), lw = W < 420 ? 100 : 150, row = 34;
+  const metrics = [['pct', 'Share of workers'], ['sec_plus', 'Secondary or tertiary'], ['above_1000', 'Earn > GH₵1,000']];
+  const cw = (W - lw) / metrics.length;
+  const H = 22 + d.length * row;
+  const svg = G.svgIn(el, W, H);
+  const segCol = { 'Ready adopters': G.color(0), 'Persuadable middle': G.color(2), Resistant: G.color(1) };
+  metrics.forEach(([, l], j) => svg.append('text').attr('x', lw + j * cw).attr('y', 12).attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text(W < 420 ? l.split(' ')[0] : l));
+  d.forEach((s, i) => {
+    const y = 22 + i * row;
+    svg.append('circle').attr('cx', 5).attr('cy', y + 14).attr('r', 5).attr('fill', segCol[s.segment]);
+    svg.append('text').attr('x', 14).attr('y', y + 18).attr('font-size', 12).attr('fill', 'var(--color-fg)').text(`${s.segment} (${s.n})`);
+    metrics.forEach(([f], j) => {
+      const bw = cw - 46;
+      svg.append('rect').attr('x', lw + j * cw).attr('y', y + 8).attr('width', bw).attr('height', 10).attr('rx', 3).attr('fill', 'var(--cds-chart-grid)');
+      svg.append('rect').attr('class', 'g-grow').attr('x', lw + j * cw).attr('y', y + 8).attr('width', bw * s[f] / 100).attr('height', 10).attr('rx', 3).attr('fill', segCol[s.segment]);
+      svg.append('text').attr('x', lw + j * cw + bw + 4).attr('y', y + 17).attr('font-size', 11).attr('font-variant-numeric', 'tabular-nums').attr('fill', 'var(--color-fg)').text(`${Math.round(s[f])}%`);
+    });
+  });
+});
+
+/* paper vs re-coded dumbbell */
+dash.draw('dumbbell', (el) => {
+  if (G.failed('reconcile')) return G.fail(el);
+  const d = G.rows('reconcile'); if (!d) { el.replaceChildren(); return; }
+  const W = Math.max(280, el.clientWidth || 700), narrow = W < 520;
+  const lw = narrow ? 0 : 250, row = narrow ? 40 : 26, top = 22;
+  const x = d3.scaleLinear([0, 100], [lw + 6, W - 44]);
+  const H = top + d.length * row + 4;
+  const svg = G.svgIn(el, W, H);
+  const t = G.tip(el);
+  [0, 25, 50, 75, 100].forEach((v) => {
+    svg.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', top - 6).attr('y2', H).attr('stroke', 'var(--cds-chart-grid)');
+    svg.append('text').attr('x', x(v)).attr('y', 10).attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', 'var(--color-fg-muted)').text(`${v}%`);
+  });
+  d.forEach((v, i) => {
+    const y = top + i * row + (narrow ? 26 : row / 2);
+    const big = v.gap !== null && Math.abs(v.gap) >= 5;
+    svg.append('text').attr('x', narrow ? 0 : 0).attr('y', narrow ? y - 12 : y + 4).attr('font-size', 11).attr('fill', 'var(--color-fg)').text(v.label);
+    if (v.paper !== null) {
+      svg.append('line').attr('x1', x(v.paper)).attr('x2', x(v.coded)).attr('y1', y).attr('y2', y)
+        .attr('stroke', big ? 'var(--cds-chart-status-critical)' : 'var(--cds-chart-axis)').attr('stroke-width', big ? 3 : 2);
+      svg.append('circle').attr('cx', x(v.paper)).attr('cy', y).attr('r', 5).attr('fill', 'var(--color-panel)').attr('stroke', 'var(--color-fg-muted)').attr('stroke-width', 1.5);
+    }
+    svg.append('circle').attr('cx', x(v.coded)).attr('cy', y).attr('r', 5).attr('fill', G.color(0)).attr('stroke', 'var(--color-panel)').attr('stroke-width', 1.5);
+    svg.append('text').attr('x', W).attr('y', y + 4).attr('text-anchor', 'end').attr('font-size', 11).attr('font-variant-numeric', 'tabular-nums')
+      .attr('fill', big ? 'var(--color-bad)' : 'var(--color-fg-muted)').text(v.gap === null ? 'new' : `${v.gap > 0 ? '+' : ''}${v.gap}`);
+    svg.append('rect').attr('x', 0).attr('y', y - row / 2).attr('width', W).attr('height', row).attr('fill', 'transparent')
+      .on('mousemove', (ev) => t.show(ev, [v.label, `Paper: ${v.paper === null ? 'not reported' : v.paper + '%'}`, `Re-coded: ${v.coded}%`]))
+      .on('mouseleave', () => t.hide());
+  });
+});
+
+}</script>
+
+<script>{
+
+/* voices: theme bars, theme filter, comment table */
+dash.draw('themes', (el) => {
+  if (G.failed('themes')) return G.fail(el);
+  const d = G.rows('themes'); if (!d) { el.replaceChildren(); return; }
+  const pos = (s) => s.startsWith('Positive') || s.startsWith('Conditional');
+  const r = [...d].sort((a, b) => b.n - a.n);
+  const W = Math.max(260, el.clientWidth || 400), row = 40, valW = 36;
+  const x = d3.scaleLinear([0, d3.max(r, (v) => v.n)], [0, W - valW]);
+  const svg = G.svgIn(el, W, r.length * row);
+  const t = G.tip(el);
+  const g = svg.selectAll('g').data(r).join('g').attr('transform', (v, i) => `translate(0,${i * row})`);
+  g.append('text').attr('y', 12).attr('font-size', 12).attr('fill', 'var(--color-fg)').text((v) => v.theme);
+  g.append('rect').attr('class', 'g-grow').attr('y', 18).attr('height', 12).attr('rx', 3).attr('width', (v) => x(v.n)).attr('fill', (v) => (pos(v.theme) ? G.color(0) : G.color(1)));
+  g.append('text').attr('x', W).attr('y', 29).attr('text-anchor', 'end').attr('font-size', 12).attr('fill', 'var(--color-fg)').text((v) => v.n);
+  g.append('rect').attr('width', W).attr('height', row).attr('fill', 'transparent').on('mousemove', (ev, v) => t.show(ev, [v.theme, `“${v.quote}”`])).on('mouseleave', () => t.hide());
+});
+
+dash.draw('themesel', (sel) => {
+  const d = G.rows('themes');
+  sel.replaceChildren(new Option('All themes', ''), ...(d || []).map((r) => new Option(r.theme, r.theme)));
+  sel.value = G.state.theme;
+  sel.onchange = () => { G.state.theme = sel.value; dash.draw('comments'); };
+});
+
+document.querySelectorAll('#g-search').forEach((inp) => inp.addEventListener('input', () => { G.state.q = inp.value.trim().toLowerCase(); dash.draw('comments'); }));
+
+dash.draw('comments', (tb) => {
+  const d = G.rows('comments'); if (!d) { tb.replaceChildren(); return; }
+  const { q, theme } = G.state;
+  const r = d.filter((v) => (!theme || v.theme === theme) && (!q || Object.values(v).join(' ').toLowerCase().includes(q)));
+  tb.replaceChildren(...r.map((v) => {
+    const tr = document.createElement('tr');
+    [v.id, v.comment, v.theme, v.education, v.work, v.heard_ai, v.ai_view].forEach((c, i) => {
+      const td = document.createElement('td'); td.textContent = String(c); if (i === 1) td.className = 'g-c'; tr.appendChild(td);
+    });
+    return tr;
+  }));
+});
+
+/* understanding taxes vs AI awareness: grouped bars */
+dash.draw('pair', (el) => {
+  if (G.failed('informal_freq')) return G.fail(el);
+  const d = G.rows('informal_freq'); if (!d) { el.replaceChildren(); return; }
+  const keys = [['yes', 'Yes'], ['no', 'No'], ['not_sure', 'Not sure']];
+  const ser = [['should_pay', 'Should pay tax on income', G.color(1)], ['heard_ai', 'Have heard of AI or big data', G.color(0)]];
+  const get = (q, k) => d.find((r) => r.q === q && r.key === k);
+  const W = Math.max(260, el.clientWidth || 360), H = 230, top = 40, bot = 24;
+  const x0 = d3.scaleBand(keys.map((k) => k[1]), [0, W]).padding(0.22);
+  const x1 = d3.scaleBand(ser.map((s) => s[0]), [0, x0.bandwidth()]).padding(0.1);
+  const y = d3.scaleLinear([0, 100], [H - bot, top]);
+  const svg = G.svgIn(el, W, H);
+  const t = G.tip(el);
+  ser.forEach(([, name, c], i) => {
+    svg.append('circle').attr('cx', i * W / 2 + 5).attr('cy', 8).attr('r', 5).attr('fill', c);
+    svg.append('text').attr('x', i * W / 2 + 14).attr('y', 12).attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text(name);
+  });
+  svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'var(--cds-chart-axis)');
+  keys.forEach(([k, l]) => {
+    ser.forEach(([q, name, c]) => {
+      const r = get(q, k); if (!r) return;
+      const bx = x0(l) + x1(q), bw = x1.bandwidth();
+      svg.append('rect').attr('x', bx).attr('y', y(r.pct)).attr('width', bw).attr('height', Math.max(0, y(0) - y(r.pct))).attr('rx', 3).attr('fill', c)
+        .on('mousemove', (ev) => t.show(ev, [`${name} · ${l}`, `${r.pct}% (${r.n} of ${r.base})`])).on('mouseleave', () => t.hide());
+      svg.append('text').attr('x', bx + bw / 2).attr('y', y(r.pct) - 5).attr('text-anchor', 'middle').attr('font-size', 11)
+        .attr('font-variant-numeric', 'tabular-nums').attr('fill', 'var(--color-fg)').text(`${Math.round(r.pct)}%`);
+    });
+    svg.append('text').attr('x', x0(l) + x0.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--color-fg)').text(l);
+  });
+});
+
+/* word cloud: words sized by how often they appear */
+dash.draw('cloud', (el) => {
+  if (G.failed('words')) return G.fail(el);
+  const d = G.rows('words'); if (!d || !d.length) { el.replaceChildren(); return; }
+  const top = d.slice(0, 60);
+  const max = d3.max(top, (w) => w.n), min = d3.min(top, (w) => w.n);
+  const size = d3.scaleSqrt([min, max], [14, el.clientWidth < 420 ? 30 : 46]);
+  const order = top.map((w, i) => ({ w, k: (i * 37) % top.length })).sort((a, b) => a.k - b.k).map((o) => o.w);
+  el.replaceChildren(...order.map((w) => {
+    const s = document.createElement('span');
+    s.textContent = w.word;
+    s.style.fontSize = `${size(w.n)}px`;
+    s.style.color = w.n >= max * 0.6 ? G.color(0) : w.n >= 3 ? 'var(--color-fg)' : 'var(--color-fg-muted)';
+    return s;
+  }));
+  const t = G.tip(el);
+  el.querySelectorAll('span').forEach((s, i) => {
+    s.addEventListener('mousemove', (ev) => t.show(ev, [order[i].word, `used ${order[i].n} time${order[i].n === 1 ? '' : 's'}`]));
+    s.addEventListener('mouseleave', () => t.hide());
+  });
+});
+
+/* MTN answers grouped by section */
+dash.draw('mtn', (el) => {
+  if (G.failed('mtn')) return G.fail(el);
+  const d = G.rows('mtn'); if (!d) { el.replaceChildren(); return; }
+  const bySec = d3.group(d, (v) => v.section);
+  el.replaceChildren(...[...bySec].map(([sec, items]) => {
+    const s = document.createElement('section');
+    const h = document.createElement('h4'); h.textContent = sec; s.appendChild(h);
+    const dl = document.createElement('dl');
+    d3.group(items, (v) => v.question).forEach((ans, qn) => {
+      const dt = document.createElement('dt'); dt.textContent = qn; dl.appendChild(dt);
+      ans.forEach((a) => { const dd = document.createElement('dd'); dd.textContent = a.answer; dl.appendChild(dd); });
+    });
+    s.appendChild(dl);
+    return s;
+  }));
+});
+
+}</script>
+<!-- FILMKIT:BEGIN -->
+<script>{
+
+/* FilmKit: narrated story films on a canvas, plus motion for the dashboard around them.
+   Films are scripted scenes in three acts, drawn frame by frame; captions, a browser narrator voice and
+   Web Audio sound (no audio files), and an optional .webm export through the artifact's downloads capability.
+   Motion: sections rise in, figures count up, bars and charts draw themselves. Both respect reduced motion. */
+(function () {
+  const FK = window.FilmKit = {};
+  const W = 960, H = 540;
+  const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+  const out3 = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
+  const seg = (t, a, b) => ease((t - a) / (b - a));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const reduced = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (_) { return false; } };
+
+  /* ------------------------------------------------------------ drawing kit handed to every scene */
+  function kit(T) {
+    const K = { W, H, T, ease, out3, seg, lerp };
+    K.font = (size, weight = 600, face = "body") => `${weight} ${size}px ${face === "head" ? T.head : T.body}`;
+    K.text = (g, s, x, y, o = {}) => { g.save(); g.globalAlpha *= o.alpha ?? 1; g.fillStyle = o.color || T.ink; g.font = K.font(o.size || 20, o.weight || 600, o.face);
+      g.textAlign = o.align || "left"; g.textBaseline = o.base || "alphabetic"; if (o.track) g.letterSpacing = o.track + "px"; g.fillText(s, x, y, o.max || 2000); g.restore(); };
+    K.wrap = (g, s, x, y, max, lh, o = {}) => { g.save(); g.font = K.font(o.size || 20, o.weight || 500, o.face); const words = String(s).split(" "); let line = "", n = 0;
+      words.forEach(w => { if (g.measureText(line + w).width > max && line) { K.text(g, line.trim(), x, y + n * lh, o); n++; line = ""; } line += w + " "; });
+      K.text(g, line.trim(), x, y + n * lh, o); g.restore(); return n + 1; };
+    K.rr = (g, x, y, w, h, r) => { r = Math.min(r, w / 2, h / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+    K.card = (g, x, y, w, h, o = {}) => { g.save(); g.globalAlpha *= o.alpha ?? 1; if (o.shadow !== false) { g.shadowColor = "rgba(0,0,0,.28)"; g.shadowBlur = 24; g.shadowOffsetY = 8; }
+      K.rr(g, x, y, w, h, o.r ?? 14); g.fillStyle = o.fill || T.card; g.fill(); g.shadowColor = "transparent"; if (o.stroke) { g.strokeStyle = o.stroke; g.lineWidth = o.lw || 1.5; g.stroke(); } g.restore(); };
+    K.bg = (g, t, a = T.bg[0], b = T.bg[1]) => { const gr = g.createLinearGradient(0, 0, W * .4, H); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      const v = g.createRadialGradient(W / 2, H * .45, H * .2, W / 2, H * .5, W * .75); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.42)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
+      g.save(); g.globalAlpha = .06; g.strokeStyle = T.ink; g.lineWidth = 1; for (let i = 0; i < 9; i++) { const y = ((i * 71 + t * 8) % (H + 60)) - 30; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(W * .3, y - 26, W * .6, y + 26, W, y - 8); g.stroke(); } g.restore(); };
+    K.num = (v, o = {}) => { const d = o.d ?? 0, s = Math.abs(v).toLocaleString("en-CA", { minimumFractionDigits: d, maximumFractionDigits: d }); return (v < 0 ? "−" : "") + (o.pre || "") + s + (o.suf || ""); };
+    K.count = (t, a, b, from, to) => lerp(from, to, out3((t - a) / (b - a)));
+    K.big = (g, s, x, y, o = {}) => K.text(g, s, x, y, { size: o.size || 72, weight: 700, face: "head", color: o.color || T.accent, align: o.align || "left", alpha: o.alpha });
+    K.label = (g, s, x, y, o = {}) => K.text(g, String(s).toUpperCase(), x, y, { size: o.size || 13, weight: 700, color: o.color || T.muted, align: o.align, alpha: o.alpha, track: 2 });
+    K.bar = (g, x, y, w, h, frac, color, track = "rgba(255,255,255,.10)") => { K.rr(g, x, y, w, h, h / 2); g.fillStyle = track; g.fill(); if (frac > 0) { K.rr(g, x, y, Math.max(h, w * Math.min(1, frac)), h, h / 2); g.fillStyle = color; g.fill(); } };
+    K.ring = (g, x, y, r, color, a = 1, lw = 2) => { g.save(); g.globalAlpha *= a; g.strokeStyle = color; g.lineWidth = lw; g.beginPath(); g.arc(x, y, Math.max(0, r), 0, 6.283); g.stroke(); g.restore(); };
+    K.dot = (g, x, y, r, color, a = 1) => { g.save(); g.globalAlpha *= a; g.fillStyle = color; g.beginPath(); g.arc(x, y, Math.max(0, r), 0, 6.283); g.fill(); g.restore(); };
+    K.arc = (g, cx, cy, r, frac, color, lw = 18, track = "rgba(255,255,255,.12)") => { g.save(); g.lineCap = "round"; g.lineWidth = lw; g.strokeStyle = track; g.beginPath(); g.arc(cx, cy, r, Math.PI, 2 * Math.PI); g.stroke();
+      if (frac > 0) { g.strokeStyle = color; g.beginPath(); g.arc(cx, cy, r, Math.PI, Math.PI * (1 + Math.min(1, frac))); g.stroke(); } g.restore(); };
+    K.check = (g, x, y, s = 1, color = T.good) => { g.save(); g.translate(x, y); g.scale(s, s); K.dot(g, 0, 0, 24, color); g.strokeStyle = "#fff"; g.lineWidth = 5; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(-10, 0); g.lineTo(-3, 8); g.lineTo(11, -8); g.stroke(); g.restore(); };
+    K.person = (g, x, y, s = 1, color = T.ink, o = {}) => { g.save(); g.translate(x, y); g.scale(s, s); g.globalAlpha *= o.alpha ?? 1; g.fillStyle = color; g.strokeStyle = color; g.lineCap = "round";
+      const w = o.walk ? Math.sin(o.walk) * 5 : 0; g.lineWidth = 5; g.beginPath(); g.moveTo(-3, -14); g.lineTo(-5 + w, 0); g.moveTo(3, -14); g.lineTo(5 - w, 0); g.stroke();
+      K.rr(g, -8, -34, 16, 22, 7); g.fill(); g.beginPath(); g.arc(0, -42, 7, 0, 6.283); g.fill(); if (o.hat) { g.fillStyle = o.hat; g.beginPath(); g.arc(0, -44, 8, Math.PI, 0); g.fill(); g.fillRect(-10, -45, 20, 3); } g.restore(); };
+    K.doc = (g, x, y, w, h, o = {}) => { g.save(); g.globalAlpha *= o.alpha ?? 1; if (o.rot) { g.translate(x + w / 2, y + h / 2); g.rotate(o.rot); g.translate(-x - w / 2, -y - h / 2); }
+      g.shadowColor = "rgba(0,0,0,.3)"; g.shadowBlur = 14; g.shadowOffsetY = 4; g.fillStyle = o.fill || "#fbf6ea"; K.rr(g, x, y, w, h, 4); g.fill(); g.shadowColor = "transparent";
+      g.fillStyle = o.line || "rgba(60,40,30,.22)"; for (let k = 0; k < (o.lines ?? 6); k++) g.fillRect(x + w * .12, y + h * .2 + k * h * .1, w * (k % 3 === 2 ? .5 : .76), Math.max(2, h * .025));
+      if (o.seal) { K.dot(g, x + w * .78, y + h * .82, w * .1, o.seal); K.ring(g, x + w * .78, y + h * .82, w * .07, "rgba(255,255,255,.5)", 1, 1.5); } g.restore(); };
+    K.house = (g, x, y, s = 1, color = T.ink, o = {}) => { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = color; g.globalAlpha *= o.alpha ?? 1; g.fillRect(-16, -22, 32, 22);
+      g.beginPath(); g.moveTo(-20, -20); g.lineTo(0, -38); g.lineTo(20, -20); g.closePath(); g.fill(); g.fillStyle = o.door || "rgba(0,0,0,.35)"; g.fillRect(-4, -12, 8, 12); g.restore(); };
+    K.mailbox = (g, x, y, s = 1, color = T.accent) => { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(-3, -10, 6, 10); g.fillStyle = color;
+      K.rr(g, -26, -58, 52, 48, 6); g.fill(); g.fillStyle = "rgba(255,255,255,.35)"; for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) g.fillRect(-22 + c * 11.5, -53 + r * 14, 9, 10); g.restore(); };
+    K.phone = (g, x, y, s = 1, color = T.ink, glow = 0, gc = T.accent) => { g.save(); g.translate(x, y); g.scale(s, s);
+      if (glow > 0) { const r = g.createRadialGradient(0, -18, 2, 0, -18, 46); r.addColorStop(0, gc); r.addColorStop(1, "rgba(0,0,0,0)"); g.globalAlpha = glow; g.fillStyle = r; g.fillRect(-50, -70, 100, 100); g.globalAlpha = 1; }
+      g.fillStyle = color; K.rr(g, -11, -38, 22, 40, 4); g.fill(); g.fillStyle = glow > 0 ? gc : "rgba(255,255,255,.25)"; g.fillRect(-8, -34, 16, 28); g.restore(); };
+    K.factory = (g, x, y, s = 1, color = T.ink, o = {}) => { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = color; g.beginPath(); g.moveTo(-70, 0); g.lineTo(-70, -40); g.lineTo(-40, -58); g.lineTo(-40, -40);
+      g.lineTo(-10, -58); g.lineTo(-10, -40); g.lineTo(20, -58); g.lineTo(20, -40); g.lineTo(70, -40); g.lineTo(70, 0); g.closePath(); g.fill(); g.fillRect(40, -86, 12, 48);
+      if (o.smoke) { for (let k = 0; k < 4; k++) K.dot(g, 46 + Math.sin(o.smoke + k) * 6 + k * 6, -96 - k * 14 - (o.smoke * 10 % 14), 8 + k * 2, "rgba(220,226,232,.25)"); }
+      g.fillStyle = o.win || "rgba(255,255,255,.18)"; for (let k = 0; k < 5; k++) g.fillRect(-60 + k * 26, -28, 16, 12); g.restore(); };
+    K.coin = (g, x, y, r = 12, color = T.gold) => { K.dot(g, x, y, r, color); K.ring(g, x, y, r * .68, "rgba(255,255,255,.55)", 1, 1.5); };
+    K.pin = (g, x, y, s = 1, color = T.accent) => { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = color; g.beginPath(); g.arc(0, -18, 10, Math.PI * .85, Math.PI * .15); g.lineTo(0, 0); g.closePath(); g.fill(); K.dot(g, 0, -18, 4, "rgba(255,255,255,.85)"); g.restore(); };
+    K.stamp = (g, s, x, y, color, k, rot = -.12) => { if (k <= 0) return; g.save(); g.translate(x, y); g.rotate(rot); const sc = 1 + 1.4 * (1 - out3(k)); g.scale(sc, sc); g.globalAlpha *= Math.min(1, k * 1.6);
+      g.font = K.font(24, 800); const w = g.measureText(s).width + 34; g.strokeStyle = color; g.lineWidth = 4; K.rr(g, -w / 2, -24, w, 48, 8); g.stroke(); K.text(g, s, 0, 9, { size: 24, weight: 800, color, align: "center", track: 2 }); g.restore(); };
+    K.grid = (g, n, cols, x, y, gap, r, colorFn, alphaFn) => { for (let i = 0; i < n; i++) { const c = i % cols, rw = Math.floor(i / cols); K.dot(g, x + c * gap, y + rw * gap, r, colorFn(i), alphaFn ? alphaFn(i) : 1); } };
+    K.rand = i => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+    return K;
+  }
+
+  /* ------------------------------------------------------------ sound: synthesised with Web Audio */
+  const SND = { ctx: null, on: true, voice: true };
+  const STORE = !window.dash;     // pages with their own storage rules (a dashboard) keep no preference
+  try { if (STORE) { const s = JSON.parse(localStorage.getItem("fk.sound") || "{}"); SND.on = s.on !== false; SND.voice = s.voice !== false; } } catch (_) {}
+  function audioInit(T) {
+    if (SND.ctx) { if (SND.ctx.state === "suspended") SND.ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const a = new AC(), out = a.createGain(); out.gain.value = SND.on ? .8 : 0; out.connect(a.destination);
+    SND.rec = a.createMediaStreamDestination ? a.createMediaStreamDestination() : null; if (SND.rec) out.connect(SND.rec);
+    const buf = a.createBuffer(1, a.sampleRate * 2, a.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const noise = () => { const s = a.createBufferSource(); s.buffer = buf; s.loop = true; s.start(); return s; };
+    const filt = (type, f, q = 1) => { const b = a.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; return b; };
+    // a soft pad: root, fifth and octave through a slow low-pass, plus a breath of filtered air
+    const padG = a.createGain(); padG.gain.value = 0; const lp = filt("lowpass", 900, .6); lp.connect(padG); padG.connect(out);
+    const root = T.root || 196; SND.oscs = [[1, "sine", .5], [1.5, "triangle", .16], [2, "sine", .22], [1.004, "sine", .35]].map(([m, ty, v]) => { const o = a.createOscillator(), g = a.createGain(); o.type = ty; o.frequency.value = root * m; g.gain.value = v; o.connect(g); g.connect(lp); o.start(); return { o, m }; });
+    const air = a.createGain(); air.gain.value = 0; const n = noise(), bp = filt("bandpass", 700, .5); n.connect(bp); bp.connect(air); air.connect(out);
+    const lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = .08; lg.gain.value = 280; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+    Object.assign(SND, { ctx: a, out, noise, filt, padG, air, root });
+  }
+  function tone(f, dur, type = "sine", vol = .18, f2 = null, when = 0) {
+    const a = SND.ctx; if (!a) return; const t0 = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .012); g.gain.exponentialRampToValueAtTime(.001, t0 + dur);
+    o.connect(g); g.connect(SND.out); o.start(t0); o.stop(t0 + dur + .05);
+  }
+  function burst(type, f, dur, vol = .4) { const a = SND.ctx; if (!a) return; const t0 = a.currentTime, s = SND.noise(), fl = SND.filt(type, f, .7), g = a.createGain();
+    g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + dur); s.connect(fl); fl.connect(g); g.connect(SND.out); s.stop(t0 + dur + .05); }
+  const CUE = {
+    chime: () => [523, 659, 784, 1047].forEach((f, k) => tone(f, .7, "sine", .13, null, k * .11)),
+    resolve: () => [392, 494, 587, 784].forEach((f, k) => tone(f, 1.4, "sine", .11, null, k * .09)),
+    tick: () => tone(1900, .04, "square", .04),
+    pop: () => tone(660, .14, "sine", .16, 990),
+    ping: () => { tone(1320, .35, "sine", .12); tone(1980, .25, "sine", .05, null, .03); },
+    coin: () => { tone(988, .09, "square", .07); tone(1319, .4, "square", .07, null, .08); },
+    whoosh: () => burst("bandpass", 900, 1.1, .3),
+    thud: () => { tone(80, .5, "sine", .5, 38); burst("lowpass", 260, .3, .4); },
+    stamp: () => { tone(110, .25, "sine", .45, 55); burst("lowpass", 900, .14, .5); },
+    page: () => burst("highpass", 2600, .22, .22),
+    type: () => { for (let k = 0; k < 6; k++) tone(2200 + k * 40, .025, "square", .03, null, k * .07); },
+    rise: () => tone(220, 1.6, "sawtooth", .04, 880),
+    drop: () => tone(660, 1.0, "triangle", .08, 160),
+    engine: () => { tone(55, 1.4, "sawtooth", .07, 70); burst("lowpass", 180, 1.2, .25); },
+  };
+  function audioFrame(film, t, playing, prevT) {
+    const a = SND.ctx; if (!a) return; const now = a.currentTime, live = playing && SND.on;
+    const bed = live ? (film.bed ? film.bed(t) : { pad: .7 }) : {};
+    SND.padG.gain.setTargetAtTime((bed.pad ?? .7) * (live ? .11 : 0), now, .4);
+    SND.air.gain.setTargetAtTime((bed.air || 0) * .12, now, .3);
+    const act = t < film.b[0] ? 0 : t < film.b[1] ? 1 : 2, mul = [1, 0.891, 1.122][act];   // tension in act two, lift in act three
+    SND.oscs.forEach(({ o, m }) => o.frequency.setTargetAtTime(SND.root * m * mul, now, .5));
+    if (!live) return;
+    (film.cues || []).forEach(([c, k]) => { if (prevT < c && t >= c && CUE[k]) CUE[k](); });
+    if (bed.tick && Math.floor(t * bed.tick) !== Math.floor(prevT * bed.tick)) CUE.tick();
+  }
+  function saveSnd() { if (STORE) try { localStorage.setItem("fk.sound", JSON.stringify({ on: SND.on, voice: SND.voice })); } catch (_) {} }
+
+  /* ------------------------------------------------------------ the player */
+  const TTS = window.speechSynthesis;
+  function pickVoice() { const vs = TTS ? TTS.getVoices() : []; return vs.find(v => /en[-_](CA|GB)/i.test(v.lang) && /natural|google|online/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang)) || null; }
+
+  /* a player inside `host`: films list, canvas and controls. `active()` says whether it should keep drawing. */
+  FK.player = function (host, cfg) {
+    const T = Object.assign({ ink: "#f4f1ea", muted: "rgba(244,241,234,.66)", card: "rgba(255,255,255,.07)", head: "Georgia, serif", body: "Arial, sans-serif", good: "#3fbf8a", bad: "#e2566b", gold: "#d9b45f", accent: "#d9b45f" }, cfg.theme);
+    const K = kit(T), films = cfg.films.map(f => Object.assign({ len: 24, b: [8, 16] }, f));
+    const ui = cfg.ui || {};
+    const css = `
+.fk-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start}
+@media (max-width:900px){.fk-grid{grid-template-columns:minmax(0,1fr)}}
+.fk-stage{background:${ui.surface};border:1px solid ${ui.line};border-radius:${ui.radius || "12px"};padding:12px;min-width:0}
+.fk-stage canvas{display:block;width:100%;height:auto;border-radius:${ui.radius || "10px"};background:${T.bg[1]}}
+.fk-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.fk-ctl button{font:600 13px ${ui.font || "inherit"};border:1px solid ${ui.line};background:${ui.surface};color:${ui.ink};border-radius:999px;padding:8px 13px;cursor:pointer}
+.fk-ctl button.p{background:${ui.accent};border-color:${ui.accent};color:${ui.onAccent || "#fff"}}
+.fk-ctl input[type=range]{flex:1 1 160px;min-width:120px;accent-color:${ui.accent}}
+.fk-note{font-size:13px;color:${ui.muted};margin:8px 2px 0}
+.fk-list{display:grid;gap:10px;min-width:0}
+.fk-list button{display:grid;gap:3px;text-align:left;font:inherit;border:1px solid ${ui.line};background:${ui.surface};color:${ui.ink};border-radius:${ui.radius || "12px"};padding:12px 14px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.fk-list button:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.fk-list button[aria-pressed=true]{border-color:${ui.accent};box-shadow:inset 4px 0 0 ${ui.accent}}
+.fk-list b{font:600 16px ${ui.head || "inherit"}}
+.fk-list span{font-size:12.5px;color:${ui.muted}}
+.fk-acts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.fk-acts i{font:700 11px/1 ${ui.font || "inherit"};letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:999px;font-style:normal;color:#fff}
+`;
+    const st = document.createElement("style"); st.textContent = css; host.appendChild(st);
+    const sec = host, active = cfg.active || (() => true);
+    sec.insertAdjacentHTML("beforeend", `
+<div class="fk-acts">${T.acts.map((a, k) => `<i style="background:${T.actColors[k]}">${k + 1} · ${a}</i>`).join("")}</div>
+<div class="fk-grid"><div class="fk-stage"><canvas width="${W}" height="${H}" aria-label="Story film"></canvas>
+<div class="fk-ctl"><button class="p" data-a="play">▶ Play</button><button data-a="restart">⟲ Restart</button><input type="range" min="0" max="1000" value="0" aria-label="Film position">
+<button data-a="sound" aria-pressed="true"></button><button data-a="voice" aria-pressed="true"></button><button data-a="save" hidden>Save as video</button></div>
+<p class="fk-note"></p></div><div class="fk-list"></div></div>`);
+    const cv = sec.querySelector("canvas"), g = cv.getContext("2d"), seek = sec.querySelector("input"), note = sec.querySelector(".fk-note"), list = sec.querySelector(".fk-list");
+    const btn = a => sec.querySelector(`[data-a="${a}"]`);
+    let film = films[0], ft = 0, playing = false, last = 0, prevT = 0, spoken = -1, recording = false, raf = 0;
+
+    function paintCtl() { btn("play").textContent = playing ? "❚❚ Pause" : "▶ Play"; btn("sound").textContent = SND.on ? "🔊 Sound" : "🔇 Sound off"; btn("sound").setAttribute("aria-pressed", SND.on);
+      btn("voice").textContent = SND.voice ? "🗣 Narrator" : "🤐 Narrator off"; btn("voice").setAttribute("aria-pressed", SND.voice); if (!TTS) { btn("voice").disabled = true; btn("voice").title = "This browser has no speech voice"; } }
+    function listFilms() { list.innerHTML = films.map(f => `<button data-f="${f.id}" aria-pressed="${f === film}"><b>${f.title}</b><span>${f.sub}</span></button>`).join("");
+      list.querySelectorAll("button").forEach(b => b.onclick = () => choose(b.dataset.f, true)); note.textContent = `${film.title}: ${film.len} seconds in three acts.`; }
+    function frame() {
+      const t = Math.min(ft, film.len - .001), a = t < film.b[0] ? 0 : t < film.b[1] ? 1 : 2;
+      g.save(); g.clearRect(0, 0, W, H); film.draw(g, t, K); g.restore();
+      // dip between acts
+      const d = Math.min(...[0, ...film.b].map(b => Math.abs(t - b))); if (d < .35) { g.fillStyle = `rgba(0,0,0,${.45 * (1 - d / .35)})`; g.fillRect(0, 0, W, H); }
+      // title strip
+      g.save(); const tg = g.createLinearGradient(0, 0, 0, 64); tg.addColorStop(0, "rgba(0,0,0,.55)"); tg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = tg; g.fillRect(0, 0, W, 64);
+      K.label(g, T.brand, 22, 30, { color: T.accent, size: 12 }); K.text(g, film.title, 22, 52, { size: 19, face: "head", color: T.ink, weight: 600 }); g.restore();
+      // caption band
+      g.save(); const cg = g.createLinearGradient(0, H - 120, 0, H); cg.addColorStop(0, "rgba(0,0,0,0)"); cg.addColorStop(.35, "rgba(0,0,0,.62)"); cg.addColorStop(1, "rgba(0,0,0,.78)"); g.fillStyle = cg; g.fillRect(0, H - 120, W, 120);
+      const chipW = 30 + T.acts[a].length * 9.5; K.rr(g, 22, H - 86, chipW, 24, 12); g.fillStyle = T.actColors[a]; g.fill(); K.text(g, T.acts[a].toUpperCase(), 22 + chipW / 2, H - 69, { size: 12, weight: 800, color: "#fff", align: "center", track: 1.5 });
+      const ca = Math.min(1, (t - [0, ...film.b][a]) / .5); K.wrap(g, film.acts[a], 34 + chipW, H - 68, W - 70 - chipW, 24, { size: 17, weight: 500, color: T.ink, alpha: ca }); g.restore();
+      // progress with act marks
+      g.fillStyle = "rgba(255,255,255,.14)"; g.fillRect(0, H - 4, W, 4); g.fillStyle = T.actColors[a]; g.fillRect(0, H - 4, W * t / film.len, 4);
+      film.b.forEach(b => { g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(W * b / film.len - 1, H - 4, 2, 4); });
+      seek.value = Math.round(1000 * t / film.len);
+    }
+    function narrate(a) { if (!TTS || !SND.voice || recording) return; TTS.cancel();
+      const u = new SpeechSynthesisUtterance((a === 0 ? film.title + ". " : "") + (film.say ? film.say[a] : film.acts[a])); const v = pickVoice(); if (v) u.voice = v; u.lang = v ? v.lang : "en-CA"; u.rate = 1; TTS.speak(u); }
+    function hush() { if (TTS) TTS.cancel(); spoken = -1; }
+    function loop(ts) {
+      if (playing) { let nt = ft + Math.min(.1, (ts - last) / 1000);
+        const bound = [...film.b, film.len].find(b => ft < b) || film.len;
+        if (TTS && SND.voice && !recording && TTS.speaking && nt >= bound - .04) nt = Math.max(ft, bound - .04);   // hold while the narrator finishes
+        ft = nt; if (ft >= film.len) { ft = film.len; playing = false; paintCtl(); }
+        const a = ft < film.b[0] ? 0 : ft < film.b[1] ? 1 : 2; if (playing && a !== spoken) { spoken = a; narrate(a); } }
+      last = ts; const t = Math.min(ft, film.len - .001); frame(); audioFrame(film, t, playing, prevT); prevT = t;
+      raf = active() ? requestAnimationFrame(loop) : 0; if (!raf) { pause(); }
+    }
+    function run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+    function play() { audioInit(T); if (ft >= film.len) { ft = 0; prevT = 0; } playing = true; paintCtl(); run(); }
+    function pause() { playing = false; hush(); if (SND.ctx) audioFrame(film, ft, false, ft); paintCtl(); }
+    function choose(id, autoplay) { hush(); film = films.find(f => f.id === id) || films[0]; ft = 0; prevT = 0; listFilms(); frame(); if (autoplay && !reduced()) play(); else pause(); }
+    btn("play").onclick = () => playing ? pause() : play();
+    btn("restart").onclick = () => { hush(); ft = 0; prevT = 0; play(); };
+    seek.oninput = () => { pause(); ft = film.len * seek.value / 1000; prevT = ft; frame(); };
+    btn("sound").onclick = () => { audioInit(T); SND.on = !SND.on; if (SND.out) SND.out.gain.setTargetAtTime(SND.on ? .8 : 0, SND.ctx.currentTime, .05); saveSnd(); paintCtl(); };
+    btn("voice").onclick = () => { SND.voice = !SND.voice; if (!SND.voice) hush(); saveSnd(); paintCtl(); };
+    if (TTS) TTS.getVoices();
+    // video export only where the page can hand a file to the viewer
+    (async () => { try { const dl = window.claude && await window.claude.use("downloads"); if (!dl || !cv.captureStream || typeof MediaRecorder === "undefined") return; const b = btn("save"); b.hidden = false;
+      b.onclick = async () => { audioInit(T); const stream = cv.captureStream(30); if (SND.rec && SND.on) SND.rec.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+        const type = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(m => MediaRecorder.isTypeSupported(m)); const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 5e6 }), chunks = [];
+        rec.ondataavailable = e => e.data.size && chunks.push(e.data); const done = new Promise(r => rec.onstop = r);
+        hush(); recording = true; ft = 0; prevT = 0; play(); b.disabled = true; rec.start(250); note.textContent = "Recording the picture and sound. The narrator voice comes from your browser and can't be recorded.";
+        const tk = setInterval(() => { b.textContent = `Recording… ${Math.max(0, Math.ceil(film.len - ft))} s`; if (ft >= film.len || !playing) { clearInterval(tk); rec.stop(); } }, 200);
+        await done; recording = false; b.disabled = false; b.textContent = "Save as video";
+        try { await dl.save({ filename: `${cfg.slug}-${film.id}.webm`, data: new Blob(chunks, { type: "video/webm" }) }); note.textContent = "Video saved."; }
+        catch (e) { note.textContent = e && e.code === "declined" ? "Save cancelled." : "Couldn't save the video here."; } }; } catch (_) {} })();
+
+    paintCtl(); listFilms(); frame();
+    return { show() { if (!raf) { listFilms(); paintCtl(); frame(); } run(); }, stop() { pause(); if (raf) cancelAnimationFrame(raf); raf = 0; } };
+  };
+
+  /* a films tab beside an app's own tabs: opening it hides the app's panels without touching the app's own tab logic */
+  FK.mount = function (cfg) {
+    const st = document.createElement("style");
+    st.textContent = `.fk-section{display:none} body.fk-on .fk-section{display:block!important} body.fk-on ${cfg.panels}{display:none!important}`; document.head.appendChild(st);
+    const sec = document.createElement("section"); sec.id = "films"; sec.className = "fk-section " + (cfg.sectionClass || ""); sec.innerHTML = cfg.head;
+    cfg.before ? cfg.parent.insertBefore(sec, cfg.before) : cfg.parent.appendChild(sec);
+    const host = document.createElement("div"); sec.appendChild(host);
+    const P = FK.player(host, Object.assign({}, cfg, { active: () => document.body.classList.contains("fk-on") }));
+    const item = cfg.makeTab(); cfg.nav.appendChild(item);
+    function open(push) { document.body.classList.add("fk-on"); cfg.activate(item, true); cfg.others().forEach(o => cfg.activate(o, false));
+      if (push) { try { history.replaceState(null, "", "#films"); } catch (_) {} } P.show(); FK.reveal && FK.reveal(sec);
+      cfg.scroll !== false && window.scrollY > (cfg.nav.getBoundingClientRect().top + window.scrollY) && cfg.nav.scrollIntoView({ block: "start" }); }
+    function close() { if (!document.body.classList.contains("fk-on")) return; document.body.classList.remove("fk-on"); cfg.activate(item, false); P.stop(); }
+    item.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); open(true); });
+    cfg.nav.addEventListener("click", e => { if (!item.contains(e.target) && e.target.closest(cfg.tabSel)) close(); }, true);
+    addEventListener("hashchange", () => location.hash === "#films" ? open(false) : close());
+    if (location.hash === "#films") setTimeout(() => open(false), 0);
+    FK.open = open; FK.close = close;
+  };
+
+  /* ------------------------------------------------------------ motion for the dashboard itself */
+  FK.motion = function (cfg) {
+    if (reduced() || !Element.prototype.animate) return;
+    const E = "cubic-bezier(.2,.7,.2,1)", seen = new WeakMap();
+    const parseNum = s => { const m = String(s).match(/^([^\d−-]{0,3})([−-]?)(\d[\d,]*\.?\d*)(\D{0,14})$/); if (!m) return null;
+      const raw = m[3].replace(/,/g, ""), d = (raw.split(".")[1] || "").length; return { pre: m[1] + (m[2] ? "−" : ""), v: parseFloat(raw), d, comma: m[3].includes(","), suf: m[4] }; };
+    function countUp(el, delay) { const txt = el.textContent.trim(); if (seen.get(el) === txt || el.children.length > 1) return; const p = parseNum(txt); if (!p || !isFinite(p.v) || p.v === 0) return;
+      seen.set(el, txt); const t0 = performance.now() + delay, dur = 1100; let wrote = el.textContent;
+      const step = now => { if (el.textContent !== wrote) return;                // the app changed it meanwhile: leave its value alone
+        const k = out3((now - t0) / dur); if (now < t0) return requestAnimationFrame(step); const v = p.v * k;
+        wrote = el.textContent = k < 1 ? p.pre + (p.comma ? v.toLocaleString("en", { minimumFractionDigits: p.d, maximumFractionDigits: p.d }) : v.toFixed(p.d)) + p.suf : txt; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); }
+    function grow(el, axis, delay) { const o = { x: "left center", xr: "right center", y: "center bottom" }[axis];
+      el.animate([{ transform: axis === "y" ? "scaleY(0)" : "scaleX(0)", transformOrigin: o }, { transform: "none", transformOrigin: o }], { duration: 900, delay, easing: E, fill: "backwards" }); }
+    const recent = new WeakMap();
+    function drawSvg(svg, delay) { const now = performance.now(); if (now - (recent.get(svg) || -1e9) < 500) return; recent.set(svg, now); const els = svg.querySelectorAll("rect,path,line,polyline,circle,polygon"); if (els.length > 700) { svg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay, easing: E, fill: "backwards" }); return; }
+      let i = 0; els.forEach(el => { const cs = getComputedStyle(el), d = delay + Math.min(600, i++ * 8), tag = el.tagName.toLowerCase(); el.style.transformBox = "fill-box";
+        const fill = cs.fill && cs.fill !== "none" && cs.fillOpacity !== "0", stroke = cs.stroke && cs.stroke !== "none";
+        if (tag === "rect" && fill) { const b = el.getBBox(); if (b.width < 2 || b.height < 2 || b.width > svg.viewBox.baseVal.width * .9 && b.height > svg.viewBox.baseVal.height * .9) return; grow(el, b.width > b.height * 1.6 ? "x" : "y", d); }
+        else if ((tag === "path" || tag === "polyline" || tag === "line") && stroke && !fill && el.getTotalLength) { const L = el.getTotalLength(); if (L < 4) return; el.animate([{ strokeDasharray: L, strokeDashoffset: L }, { strokeDasharray: L, strokeDashoffset: 0 }], { duration: 1300, delay: d, easing: E, fill: "backwards" }); }
+        else if (tag === "circle") { el.style.transformOrigin = "center"; el.animate([{ transform: "scale(0)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 650, delay: d + 200, easing: "cubic-bezier(.3,1.5,.5,1)", fill: "backwards" }); }
+        else el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: d, easing: E, fill: "backwards" }); }); }
+    function animate(root) {
+      if (!root || root.offsetParent === null && root !== document.body) return;
+      let k = 0; root.querySelectorAll(cfg.cards).forEach(el => { if (el.offsetParent === null) return; el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 650, delay: Math.min(500, k++ * 60), easing: E, fill: "backwards" }); });
+      if (cfg.counters) root.querySelectorAll(cfg.counters).forEach((el, i) => countUp(el, 120 + i * 70));
+      (cfg.grow || []).forEach(([sel, axis]) => root.querySelectorAll(sel).forEach((el, i) => grow(el, axis, 150 + Math.min(500, i * 25))));
+      if (cfg.svgs !== false) root.querySelectorAll(cfg.svgs || "svg").forEach((s, i) => { if (s.closest(".fk-section") || s.getBBox && s.clientWidth < 40) return; drawSvg(s, 150 + i * 90); });
+    }
+    FK.count = root => cfg.counters && root.querySelectorAll(cfg.counters).forEach((el, i) => countUp(el, i * 70));
+    FK.reveal = root => { root.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: E }); };
+    const panels = () => [...document.querySelectorAll(cfg.panels)];
+    const visible = el => el.offsetParent !== null || getComputedStyle(el).display !== "none" && !el.hidden;
+    const shownBefore = new WeakMap();
+    const check = () => panels().forEach(p => { const v = visible(p); if (v && !shownBefore.get(p)) { animate(p); p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: E }); } shownBefore.set(p, v); });
+    // panels switching, and charts redrawn inside the visible panel (filters, form changes)
+    new MutationObserver(ms => { if (ms.some(m => m.type === "attributes")) setTimeout(check, 0); }).observe(document.querySelector(cfg.root || "main"), { attributes: true, attributeFilter: ["hidden", "class", "style", "aria-hidden"], subtree: true });
+    let pend = new Set(), timer = 0;
+    new MutationObserver(ms => { ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 && !n.closest(".fk-section") && visible(n)) pend.add(n); }));
+      if (pend.size && !timer) timer = setTimeout(() => { const ns = [...pend]; pend = new Set(); timer = 0;
+        const svgSel = cfg.svgs === false ? null : cfg.svgs || "svg";
+        ns.filter(n => !ns.some(o => o !== n && o.contains(n))).forEach(n => { if (svgSel && n.matches && n.matches(svgSel)) drawSvg(n, 0); else { (cfg.grow || []).forEach(([sel, axis]) => n.querySelectorAll && n.querySelectorAll(sel).forEach((el, i) => grow(el, axis, Math.min(400, i * 20)))); svgSel && n.querySelectorAll && n.querySelectorAll(svgSel).forEach(s => drawSvg(s, 0)); if (cfg.counters && n.querySelectorAll) n.querySelectorAll(cfg.counters).forEach((el, i) => countUp(el, i * 50)); } }); }, 30); })
+      .observe(document.querySelector(cfg.root || "main"), { childList: true, subtree: true });
+    // header figures and the first panel
+    if (cfg.header) document.querySelectorAll(cfg.header).forEach((el, i) => countUp(el, 300 + i * 120));
+    setTimeout(() => { panels().forEach(p => shownBefore.set(p, false)); check(); }, 0);
+  };
+})();
+
+
+}</script>
+<script>{
+
+/* Story films: AI and big data for African tax reform (Ghana case study).
+   Every figure comes from the dashboard's own datasets: ATR_FILMS(V) builds the films from the values read in the drawing. */
+(function () {
+  const P = { teal: "#54BEBE", tealL: "#76C8C8", tealD: "#2E8A8A", mag: "#D7658B", magD: "#C80064", amber: "#FFB400", violet: "#9080FF", violetD: "#5E569B", ink: "#F7F5FC", dim: "rgba(247,245,252,.18)" };
+  const theme = { brand: "AI & big data for African tax reform", bg: ["#363445", "#16151F"], ink: P.ink, muted: "rgba(247,245,252,.66)", accent: P.amber, good: P.teal, bad: P.mag, gold: P.amber,
+    card: "rgba(255,255,255,.06)", head: "Georgia, serif", body: "'Segoe UI', system-ui, sans-serif", root: 185,
+    acts: ["The rails", "The gap", "The path"], actColors: [P.tealD, P.magD, P.violetD] };
+  const R = Math.round;
+  const stall = (g, K, x, y, c, a) => { g.save(); g.globalAlpha = a; g.fillStyle = "#4a4760"; g.fillRect(x - 54, y - 70, 6, 70); g.fillRect(x + 48, y - 70, 6, 70);
+    for (let k = 0; k < 6; k++) { g.fillStyle = k % 2 ? c : P.ink; g.beginPath(); g.moveTo(x - 60 + k * 20, y - 74); g.lineTo(x - 40 + k * 20, y - 74); g.lineTo(x - 30 + k * 20, y - 96); g.lineTo(x - 50 + k * 20, y - 96); g.closePath(); g.fill(); }
+    g.fillStyle = "#5c4a3a"; g.fillRect(x - 56, y - 24, 112, 24); g.restore(); };
+  const gov = (g, K, x, y, a, glass = 0) => { g.save(); g.globalAlpha = a; g.fillStyle = glass > 0 ? `rgba(118,200,200,${.25 + .35 * glass})` : "#6d6a86"; g.beginPath(); g.moveTo(x - 90, y - 120); g.lineTo(x, y - 160); g.lineTo(x + 90, y - 120); g.closePath(); g.fill();
+    g.fillRect(x - 90, y - 118, 180, 14); for (let k = 0; k < 5; k++) g.fillRect(x - 78 + k * 36, y - 102, 14, 92); g.fillRect(x - 96, y - 10, 192, 10); g.restore(); };
+  const POLICY = ["Pilot e-invoicing and mobile filing", "Explanation, incentives and visible spending", "An assisted cash channel, no forced switch"], SEGC = [P.teal, P.amber, P.mag];
+
+  window.ATR_FILMS = V => {
+    const f1 = { id: "momo", title: "Paid by phone", sub: `${R(V.momo)}% use mobile money; ${R(V.aiFair)}% think AI would tax fairly`,
+      acts: [`In Ghana's markets, artisans, traders, drivers and farmers already pay by phone: ${R(V.momo)}% of the workers surveyed use mobile money.`,
+        `Trust is the gap. ${R(V.distrust)}% cite distrust of government as a reason they don't pay tax, and only ${R(V.aiFair)}% think AI would make collection easier and fairer.`,
+        `Build trust before technology: show how taxes are spent. ${V.transp} of ${V.nProf} professionals pick that transparency as the strongest compliance lever; ${V.lowRates} picks lower rates.`],
+      cues: [[1.2, "ping"], [2.2, "coin"], [3.2, "ping"], [4.2, "coin"], [5.2, "ping"], [8.6, "drop"], [10.4, "thud"], [16.4, "rise"], [18, "pop"], [19, "pop"], [20, "pop"], [21.6, "resolve"]],
+      bed: t => ({ pad: .78, air: .25 }),
+      draw(g, t, K) { K.bg(g, t);
+        if (t < 8.5) { const a = 1 - K.seg(t, 7.7, 8.4);
+          [[170, P.mag], [400, P.teal], [630, P.amber], [860, P.violet]].forEach(([x, c], k) => { stall(g, K, x, 380, c, a * K.seg(t, .2 + k * .3, .9 + k * .3));
+            K.person(g, x - 20, 380, 1.15, "#e8d6c4", { alpha: a }); K.phone(g, x + 10, 330, .85, "#1c1a26", Math.max(0, Math.sin((t - k * .5) * 2.6)), P.teal); });
+          for (let i = 0; i < 6; i++) { const p = ((t * .45 + i / 6) % 1), x0 = [170, 400, 630, 860][i % 4], x1 = [400, 630, 860, 170][i % 4]; if (t < 1) break;
+            K.coin(g, K.lerp(x0, x1, p), 300 - Math.sin(p * Math.PI) * 90, 9, P.amber); }
+          K.big(g, R(K.count(t, 1, 4.6, 0, V.momo)) + "%", 480, 190, { size: 96, align: "center", color: P.teal, alpha: a }); K.text(g, "use mobile money", 480, 222, { size: 19, align: "center", color: P.ink, alpha: a }); }
+        if (t >= 8.5 && t < 16.4) { const a = K.seg(t, 8.5, 9.2) * (1 - K.seg(t, 15.7, 16.4));
+          K.person(g, 170, 370, 1.4, "#e8d6c4", { alpha: a }); K.phone(g, 205, 316, 1, "#1c1a26", .6, P.teal); gov(g, K, 790, 380, a);
+          const gap = K.seg(t, 10, 10.6); g.save(); g.globalAlpha = a; g.strokeStyle = P.ink; g.lineWidth = 4; g.setLineDash([12, 10]);
+          g.beginPath(); g.moveTo(240, 330); g.lineTo(470 - 30 * gap, 330 + 26 * gap); g.moveTo(520 + 30 * gap, 330 + 26 * gap); g.lineTo(690, 330); g.stroke(); g.restore();
+          K.big(g, R(K.count(t, 9.6, 12, 0, V.distrust)) + "%", 330, 190, { size: 72, color: P.mag, alpha: a, align: "center" }); K.text(g, "distrust government", 330, 216, { size: 17, color: P.ink, alpha: a, align: "center" });
+          K.big(g, R(K.count(t, 11.6, 14, 0, V.aiFair)) + "%", 640, 190, { size: 72, color: P.teal, alpha: a * K.seg(t, 11.6, 12.2), align: "center" }); K.text(g, "think AI would be fairer", 640, 216, { size: 17, color: P.ink, alpha: a * K.seg(t, 11.6, 12.2), align: "center" }); }
+        if (t >= 16.4) { const a = K.seg(t, 16.4, 17.2), gl = K.seg(t, 16.8, 18.4), sc = 400 / Math.max(V.transp, 1);
+          gov(g, K, 260, 390, a, gl);
+          ["School", "Road", "Clinic"].forEach((s, k) => { const r = K.seg(t, 17.6 + k, 18.4 + k); K.card(g, 190 + k * 52, 300 - 70 * r, 44, 30, { alpha: a * r, fill: [P.teal, P.amber, P.mag][k], r: 6, shadow: false });
+            K.text(g, s[0], 212 + k * 52, 320 - 70 * r, { size: 15, weight: 700, align: "center", color: "#16151F", alpha: a * r }); });
+          K.label(g, "Professionals' strongest compliance lever", 470, 160, { alpha: a, color: P.ink });
+          [["Transparency in how taxes are used", V.transp, P.teal], ["Lower tax rates", V.lowRates, P.dim]].forEach(([l, n, c], k) => { const r = K.seg(t, 18 + k, 19.4 + k), y = 190 + k * 80;
+            K.text(g, l, 470, y + 6, { size: 16, color: P.ink, alpha: a }); K.bar(g, 470, y + 18, 400, 22, n * sc / 400 * r, c);
+            K.text(g, R(n * r) + " of " + V.nProf, Math.min(780, 470 + n * sc * r + 12), y + 35 + (n * sc * r > 300 ? 30 : 0), { size: 18, weight: 700, color: k ? theme.muted : P.amber, alpha: a * r }); }); }
+      } };
+
+    const nAll = V.heardN + V.notN;
+    const f2 = { id: "aware", title: "Awareness, not income", sub: `${R(V.posHeard)}% positive if they've heard of AI, ${R(V.posNot)}% if not`,
+      acts: [`Who would accept AI in tax collection? Not simply the better-off: income shows no link with views (ρ = ${V.rho}).`,
+        `What matters is awareness. Among workers who have heard of AI, ${R(V.posHeard)}% view it positively, against ${R(V.posNot)}% of everyone else.`,
+        "So start with explanation. Education predicts awareness, and awareness predicts acceptance."],
+      say: ["Who would accept AI in tax collection? Not simply the better-off: income shows no link with views.",
+        `What matters is awareness. Among workers who have heard of AI, ${R(V.posHeard)} percent view it positively, against ${R(V.posNot)} percent of everyone else.`,
+        "So start with explanation. Education predicts awareness, and awareness predicts acceptance."],
+      cues: [[.6, "tick"], [8.6, "whoosh"], [10.6, "ping"], [12.4, "drop"], [16.4, "rise"], [17.6, "pop"], [18.8, "pop"], [20, "pop"], [21.6, "resolve"]],
+      bed: t => ({ pad: .8, air: .14, tick: t < 4 ? 8 : 0 }),
+      draw(g, t, K) { K.bg(g, t);
+        const heard = i => i < V.heardN, pos = i => heard(i) ? i < V.heardK : i - V.heardN < V.notK;
+        if (t < 16.4) { const a = 1 - K.seg(t, 15.7, 16.4), mv = K.seg(t, 8.6, 10.6);
+          if (t < 8.6) { g.save(); g.globalAlpha = a; g.strokeStyle = "rgba(247,245,252,.35)"; g.beginPath(); g.moveTo(140, 400); g.lineTo(820, 400); g.moveTo(140, 400); g.lineTo(140, 120); g.stroke(); g.restore();
+            K.text(g, "income →", 820, 424, { size: 13, align: "right", color: theme.muted, alpha: a }); K.text(g, "view of AI in tax ↑", 148, 116, { size: 13, color: theme.muted, alpha: a }); }
+          for (let i = 0; i < nAll; i++) { const r = K.seg(t, .4 + i * .05, 1 + i * .05);
+            const sx = 170 + K.rand(i * 5) * 620, sy = 150 + K.rand(i * 9) * 230;
+            const col = heard(i) ? 0 : 1, idx = heard(i) ? i : i - V.heardN, tx = col ? 560 + (idx % 6) * 34 : 200 + (idx % 5) * 34, ty = 170 + Math.floor(idx / (col ? 6 : 5)) * 34;
+            const lit = t > 10.6 && pos(i); K.dot(g, K.lerp(sx, tx, mv), K.lerp(sy, ty, mv), 9 * r, lit ? (heard(i) ? P.teal : P.mag) : P.dim, a); }
+          if (t < 8.6) { const k = K.seg(t, 3.6, 5); g.save(); g.globalAlpha = a * k; g.strokeStyle = P.amber; g.lineWidth = 3; g.beginPath(); g.moveTo(160, 262); g.lineTo(160 + 660 * k, 270); g.stroke(); g.restore();
+            K.text(g, "ρ = " + V.rho, 820, 250, { size: 26, face: "head", align: "right", color: P.amber, alpha: a * k }); }
+          if (t >= 9.6) { const b = K.seg(t, 9.6, 10.4) * a; K.label(g, "Heard of AI · " + V.heardN, 200, 150, { alpha: b, color: P.ink }); K.label(g, "Not heard or not sure · " + V.notN, 560, 150, { alpha: b, color: P.ink });
+            K.big(g, R(K.count(t, 10.6, 12.4, 0, V.posHeard)) + "%", 200, 400, { size: 54, color: P.teal, alpha: b }); K.text(g, "positive", 330, 398, { size: 16, color: P.ink, alpha: b });
+            K.big(g, R(K.count(t, 12.4, 13.4, 0, V.posNot)) + "%", 560, 400, { size: 54, color: P.mag, alpha: b * K.seg(t, 12.4, 13) }); K.text(g, "positive", 650, 398, { size: 16, color: P.ink, alpha: b * K.seg(t, 12.4, 13) }); } }
+        if (t >= 16.4) { const a = K.seg(t, 16.4, 17.2);
+          [["Education", `Heard of AI: ${R(V.eduHi)}% with secondary school or more, ${R(V.eduLo)}% below`, P.violet], ["Awareness", "Heard of AI or big data", P.amber], ["Acceptance", `${R(V.posHeard)}% vs ${R(V.posNot)}% view AI positively`, P.teal]].forEach(([h, s, c], k) => {
+            const r = K.seg(t, 17.4 + k * 1.2, 18.2 + k * 1.2), x = 90 + k * 290;
+            K.card(g, x, 170, 240, 170, { alpha: a * r, fill: "rgba(22,21,31,.85)", stroke: c });
+            K.text(g, h, x + 120, 226, { size: 30, face: "head", align: "center", color: c, alpha: a * r }); K.wrap(g, s, x + 22, 266, 200, 22, { size: 15, color: P.ink, alpha: a * r });
+            if (k < 2) { g.save(); g.globalAlpha = a * K.seg(t, 18.2 + k * 1.2, 18.8 + k * 1.2); g.fillStyle = P.ink; g.beginPath(); g.moveTo(x + 250, 248); g.lineTo(x + 274, 255); g.lineTo(x + 250, 262); g.fill(); g.restore(); } }); }
+      } };
+
+    const S = V.segments, nSeg = S.reduce((s, x) => s + x.n, 0);
+    const f3 = { id: "segments", title: "Three kinds of readiness", sub: S.map(s => `${R(s.pct)}% ${s.segment.split(" ")[0].toLowerCase()}`).join(", "),
+      acts: [`Not every worker starts in the same place. A transparent readiness score sorts the ${nSeg} workers it can score.`,
+        `${R(S[0].pct)}% are ready adopters, ${R(S[1].pct)}% a persuadable middle and ${R(S[2].pct)}% resistant.`,
+        "Each needs its own policy: pilot e-invoicing for the ready, explanation and incentives for the middle, an assisted cash channel for the resistant."],
+      cues: [[.5, "tick"], [8.6, "whoosh"], [10, "pop"], [11, "pop"], [12, "pop"], [16.4, "rise"], [17.4, "page"], [18.6, "page"], [19.8, "page"], [21.6, "resolve"]],
+      bed: t => ({ pad: .8, air: .16, tick: t < 6 ? 5 : 0 }),
+      draw(g, t, K) { K.bg(g, t);
+        if (t < 16.4) { const a = 1 - K.seg(t, 15.7, 16.4), mv = K.seg(t, 8.6, 10.8); let i = 0;
+          S.forEach((sg, s) => { const c = SEGC[s]; for (let j = 0; j < sg.n; j++, i++) { const r = K.seg(t, .3 + i * .06, .8 + i * .06), sx = 120 + K.rand(i * 4) * 720, sy = 150 + K.rand(i * 7) * 230;
+              const tx = 160 + s * 250 + (j % 4) * 40, ty = 190 + Math.floor(j / 4) * 40, lit = t > 9.6;
+              K.person(g, K.lerp(sx, tx, mv), K.lerp(sy, ty, mv) + 16, .6 * r, lit ? c : P.ink, { alpha: a * (lit ? 1 : .5) }); }
+            if (t > 9.6) { const b = K.seg(t, 9.8 + s, 10.6 + s) * a; K.big(g, R(sg.pct) + "%", 220 + s * 250, 168, { size: 40, align: "center", color: c, alpha: b }); K.text(g, sg.segment, 220 + s * 250, 420, { size: 16, align: "center", color: P.ink, alpha: b }); } });
+          if (t < 8.6) { const k = K.seg(t, 2, 6); K.label(g, "Readiness score", 480, 128, { align: "center", alpha: a, color: P.ink }); K.bar(g, 280, 140, 400, 8, k, P.amber); } }
+        if (t >= 16.4) { const a = K.seg(t, 16.4, 17.2);
+          S.forEach((sg, s) => { const r = K.seg(t, 17.2 + s * 1.2, 18 + s * 1.2), y = 130 + s * 92, c = SEGC[s];
+            K.card(g, 110 + (1 - r) * 120, y, 740, 78, { alpha: a * r, fill: "rgba(22,21,31,.85)", stroke: c });
+            K.big(g, R(sg.pct) + "%", 140 + (1 - r) * 120, y + 50, { size: 38, color: c, alpha: a * r }); K.text(g, sg.segment, 250 + (1 - r) * 120, y + 32, { size: 15, color: theme.muted, alpha: a * r, weight: 600 });
+            K.text(g, POLICY[s], 250 + (1 - r) * 120, y + 58, { size: 19, color: P.ink, alpha: a * r, weight: 600 }); }); }
+      } };
+    return { theme, films: [f1, f2, f3] };
+  };
+})();
+
+
+}</script>
+<script>{
+
+/* Story films: a drawing over the stats, informal_freq, prof_freq and segments datasets. The player runs while the films page is open. */
+dash.draw('films', {
+  mount: (el) => ({ player: null, key: '', onTab: null }),
+  update: (el, m) => {
+    const ids = ['stats', 'informal_freq', 'prof_freq', 'segments'], d = (id) => dash.data(id);
+    if (ids.some((i) => d(i).status !== 'ok')) { if (m.player) m.player.stop(); m.player = null; m.key = ''; el.textContent = '—'; return; }
+    const st = d('stats').data, inf = d('informal_freq').data, pf = d('prof_freq').data;
+    const s = (k) => Number((st.find((r) => r.metric === k) || {}).value);
+    const sd = (k) => String((st.find((r) => r.metric === k) || {}).display || '').replace('-', '−');
+    const f = (q, key) => Number((inf.find((r) => r.q === q && r.key === key) || {}).pct);
+    const p = (label) => Number((pf.find((r) => r.q === 'encourage' && r.label === label) || {}).n);
+    const V = { momo: f('services', 'a'), distrust: f('barriers', 'c'), aiFair: s('ai_view_pos'), nProf: s('n_professional'),
+      transp: p('Transparency in how taxes are used'), lowRates: p('Lower tax rates'),
+      heardN: s('pos_heard_n'), heardK: s('pos_heard_k'), notN: s('pos_not_n'), notK: s('pos_not_k'), posHeard: s('pos_if_heard'), posNot: s('pos_if_not'),
+      rho: sd('rho_inc_view'), eduHi: s('heard_if_sec_plus'), eduLo: s('heard_if_below'),
+      segments: d('segments').data.map((r) => ({ segment: String(r.segment), n: Number(r.n), pct: Number(r.pct) })) };
+    const key = JSON.stringify(V);
+    if (!m.onTab) { m.onTab = () => setTimeout(() => m.player && m.player.show(), 0); document.querySelectorAll('.g-tab[data-tab="films"]').forEach((b) => b.addEventListener('click', m.onTab)); }
+    if (m.player && key === m.key) { m.player.show(); return; }
+    if (m.player) m.player.stop();
+    el.replaceChildren();
+    const cs = getComputedStyle(el), F = window.ATR_FILMS(V);
+    const serif = cs.getPropertyValue('--font-anthropic-serif').trim(), sans = cs.getPropertyValue('--font-anthropic-sans').trim();
+    if (serif) F.theme.head = serif + ', Georgia, serif'; if (sans) F.theme.body = sans + ', system-ui, sans-serif';
+    m.player = window.FilmKit.player(el, Object.assign(F, { slug: 'african-tax-reform', active: () => el.isConnected && !el.closest('[hidden]'),
+      ui: { surface: 'var(--color-panel)', line: 'var(--color-border-line)', ink: 'var(--color-fg)', muted: 'var(--color-fg-muted)', accent: 'var(--g-tab-on)', onAccent: 'var(--g-tab-on-fg)', head: 'var(--font-anthropic-serif)', font: 'var(--font-anthropic-sans)', radius: 'var(--cds-radius)' } }));
+    m.key = key; m.player.show();
+  },
+  unmount: (el, m) => { if (m.player) m.player.stop(); if (m.onTab) document.querySelectorAll('.g-tab[data-tab="films"]').forEach((b) => b.removeEventListener('click', m.onTab)); },
+});
+
+
+}</script>
+<!-- FILMKIT:END -->
+
+</div>
+<script>
+/* draw everything once, then again when the width changes or another tab opens */
+dash._boot();
+{ let w = 0, t = null; const root = document.getElementById('dash-root');
+  new ResizeObserver(() => { const nw = root.clientWidth; if (Math.abs(nw - w) < 2) return; w = nw; clearTimeout(t); t = setTimeout(dash._runAll, 120); }).observe(root);
+  document.querySelectorAll('.g-tab').forEach((b) => b.addEventListener('click', () => requestAnimationFrame(dash._runAll))); }
+</script>
+</body></html>
