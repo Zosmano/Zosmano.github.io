@@ -248,18 +248,18 @@ footer .in{border-top:1px solid rgba(255,255,255,.18);padding-top:20px}
         <div class="feat-head">
           <span class="tag">Public DOT data</span>
           <p class="result">96 of 96 DOT figures reproduced</p>
-          <p class="stack">Python, SQL, SQLite</p>
+          <p class="stack">Python, SQL, SQLite, GitHub Actions</p>
         </div>
         <div class="feat-body">
-          <h3>U.S. flight delay pipeline, January to July 2026</h3>
-          <p>An end-to-end Python and SQL pipeline that loads seven monthly Bureau of Transportation Statistics files (4,120,342 domestic flights, 13 carriers, 357 airports) into SQLite, runs 12 data-quality checks, and recomputes on-time rates for every carrier and month. All 96 recomputed figures match the Department of Transportation's published Air Travel Consumer Report within its rounding band.</p>
+          <h3>U.S. flight delay pipeline, refreshed monthly</h3>
+          <p>An end-to-end Python and SQL pipeline that runs itself every month in GitHub Actions. It downloads each new month from the Bureau of Transportation Statistics (5.3 million domestic flights for January to September 2026), loads it into SQLite, runs 12 data-quality checks, and recomputes on-time rates for every carrier and month. All 96 figures checked so far match the Department of Transportation's published Air Travel Consumer Report within its rounding band. If a check fails, nothing is published.</p>
           <details>
-            <summary>Findings and limits</summary>
+            <summary>Findings (January to July 2026) and limits</summary>
             <p>On-time rank and disruption risk differ. Southwest is 7th of 13 on on-time arrivals (73.7%) but has the second-lowest rate of 3-hour-plus delays, 78 per 10,000 flights against 320 for PSA. Delays also cascade through the day: 91.5% of flights scheduled at 5 a.m. arrive on time, against 66.3% at 8 p.m.</p>
             <p>A Simpson's paradox check of all 78 carrier pairs found rankings that reverse at comparable airports. American trails Southwest overall (71.8% against 73.7%) but is 2.2 points ahead at the same airports in the same months, with a 95% interval of +1.9 to +2.4. American wins about half of the compared airport-months, so the lead comes from the large ones.</p>
             <p class="note">Covers reporting carriers only. Delay causes are the airlines' own attribution, and "late aircraft" delay can start with weather on an earlier leg.</p>
           </details>
-          <div class="links"><a href="https://github.com/Zosmano/flight-delay-pipeline" target="_blank" rel="noopener">Code, SQL and README on GitHub</a></div>
+          <div class="links"><a href="https://zosmano.github.io/flight-delay-pipeline/" target="_blank" rel="noopener">See the live monthly report</a> <a href="https://github.com/Zosmano/flight-delay-pipeline" target="_blank" rel="noopener">Code, SQL and README on GitHub</a></div>
         </div>
       </article>
 
