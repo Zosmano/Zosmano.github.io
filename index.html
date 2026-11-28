@@ -88,6 +88,11 @@ details[open]>summary{margin-bottom:12px}
 .two div{padding:22px 0;border-bottom:1px solid var(--rule)}
 .two b{display:block;font:400 1.4rem/1.2 var(--serif);margin-bottom:6px}
 .two span{color:var(--muted)}
+.creds{list-style:none;margin:0;padding:0;color:var(--muted)}
+.creds li{padding:7px 0 7px 18px;position:relative;border-top:1px solid var(--rule)}
+.creds li:first-child{border-top:0;padding-top:0}
+.creds li::before{content:"";position:absolute;left:0;top:calc(7px + .62em);width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.creds li:first-child::before{top:.62em}
 
 /* contact */
 .contact{margin-top:96px;background:var(--navy);color:#fff}
@@ -344,7 +349,11 @@ footer .in{border-top:1px solid rgba(255,255,255,.18);padding-top:20px}
   <div class="in">
     <h2>Credentials and tools</h2>
     <div class="two">
-      <div><b>Credentials</b><span>Project Management Professional (PMP), 2025. Master of Professional Studies in Analytics, Northeastern University. BSc Business Administration, Kwame Nkrumah University of Science and Technology.</span></div>
+      <div><b>Credentials</b><ul class="creds">
+        <li>Project Management Professional (PMP), 2025</li>
+        <li>Master of Professional Studies in Analytics, Northeastern University</li>
+        <li>BSc Business Administration, Kwame Nkrumah University of Science and Technology</li>
+      </ul></div>
       <div><b>Tools</b><span>Power BI (DAX, Power Query), Tableau, SQL (PostgreSQL, MySQL, SQLite), Python (Pandas, Matplotlib, NumPy), advanced Excel.</span></div>
     </div>
   </div>
